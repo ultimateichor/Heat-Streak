@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://ciw21utjrhi02"]
 
 [ext_resource type="Script" uid="uid://oy1r4aa2sn0n" path="res://Player/Vehicles/car.gd" id="1_qg101"]
-[ext_resource type="Texture2D" uid="uid://c82in2lya7sdb" path="res://Assets/New Piskel (5).png" id="2_rxocv"]
+[ext_resource type="Texture2D" uid="uid://j2msthjb76v4" path="res://Assets/car.png" id="2_rxocv"]
 [ext_resource type="PackedScene" uid="uid://ctjxhfrs5am37" path="res://Player/Weapons/base_weapon.tscn" id="3_larho"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
@@ -41,9 +41,7 @@ shape = SubResource("RectangleShape2D_af25e")
 wait_time = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=573628744]
-position = Vector2(-16, -1.0000001)
-rotation = 1.5707964
-scale = Vector2(4.64382, 4.64382)
+position = Vector2(-1, 4)
 texture = ExtResource("2_rxocv")
 
 [node name="BaseWeapon" parent="." unique_id=1133059679 instance=ExtResource("3_larho")]
