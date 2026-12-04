@@ -1,9 +1,14 @@
 extends Control
+@export var nextRoom : PackedScene
 
+
+@export var nextRoom1 : PackedScene
+@export var nextRoom2 : PackedScene
+@export var nextRoom3 : PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	_choose_next_room()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -25,7 +30,8 @@ func _process(_delta: float) -> void:
 
 
 func _on_start_pressed() -> void:
-	get_tree().change_scene_to_file("res://UI/Screens/MainMenu/manual.tscn")
+	var roomPath = nextRoom.get_path()
+	get_tree().change_scene_to_file(roomPath)
 	
 
 
@@ -44,6 +50,17 @@ func _on_button_pressed() -> void:
 	$VBoxContainer2.visible = true
 	$VBoxContainer.visible = false
 	_get_button()
+	
+func _choose_next_room():
+	var level = randi_range(0,2)
+	print(level)
+	match level:
+		0:
+			nextRoom = nextRoom1
+		1:
+			nextRoom = nextRoom2
+		2:
+			nextRoom = nextRoom3
 
 
 	

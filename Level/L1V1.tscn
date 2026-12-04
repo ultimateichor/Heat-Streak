@@ -4,8 +4,10 @@
 [ext_resource type="PackedScene" uid="uid://cuy3u5plsjk5n" path="res://UI/Screens/Pause/Pause.tscn" id="2_fkdvo"]
 [ext_resource type="PackedScene" uid="uid://bdw8ajaey4fbu" path="res://UI/UI.tscn" id="2_ig25c"]
 [ext_resource type="PackedScene" uid="uid://do5s8wbekxu6v" path="res://Player/vehicle_wheel.tscn" id="3_lh61d"]
-[ext_resource type="PackedScene" uid="uid://bgii0htdaqb6h" path="res://UI/Screens/Win/Win_Screen.tscn" id="5_r4cm4"]
+[ext_resource type="PackedScene" uid="uid://bj0133p86i2ad" path="res://Level/L2V1.scn" id="5_to6g2"]
+[ext_resource type="PackedScene" uid="uid://3mys0v1rpqqd" path="res://Level/L2V2.scn" id="6_2fc8r"]
 [ext_resource type="Texture2D" uid="uid://b6gs7ttv74ggr" path="res://Obstacles/wall.png" id="6_lh61d"]
+[ext_resource type="PackedScene" uid="uid://chn7uqt6br8bw" path="res://Level/L2V3.scn" id="7_8vcka"]
 [ext_resource type="PackedScene" uid="uid://dv6it8qmro0jd" path="res://Enemies/spawn_point.tscn" id="7_bx4rc"]
 [ext_resource type="Texture2D" uid="uid://co42v3ihsvaxo" path="res://Obstacles/warning.png" id="9_qycys"]
 
@@ -80,7 +82,9 @@ offset_top = -75.0
 offset_right = 29.0
 offset_bottom = -75.0
 enemiesNeeded = 40
-nextRoom = ExtResource("5_r4cm4")
+nextRoom1 = ExtResource("5_to6g2")
+nextRoom2 = ExtResource("6_2fc8r")
+nextRoom3 = ExtResource("7_8vcka")
 metadata/_edit_use_anchors_ = true
 
 [node name="Walls1" type="TileMapLayer" parent="." unique_id=1168081980]

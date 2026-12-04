@@ -1,10 +1,13 @@
 [gd_scene format=3 uid="uid://hot0sm25j36k"]
 
 [ext_resource type="Script" uid="uid://cgxxkqk5e0xti" path="res://UI/Screens/MainMenu/main_menu.gd" id="1_dvdtt"]
+[ext_resource type="PackedScene" uid="uid://vr4g7tobnlin" path="res://Level/L1V1.tscn" id="2_7of4y"]
 [ext_resource type="PackedScene" uid="uid://vfotnmrfymy7" path="res://UI/Screens/Pause/Volume Slider.tscn" id="2_ixx8w"]
 [ext_resource type="Texture2D" uid="uid://b5xwom2y1r0xs" path="res://Assets/New Piskel.png" id="2_kdxb7"]
+[ext_resource type="PackedScene" uid="uid://bjquo172dfukm" path="res://Level/L1V2.tscn" id="3_lrjb5"]
 [ext_resource type="Script" uid="uid://c7y65rmuf5qeu" path="res://UI/fadeIn.gd" id="3_nnhq3"]
 [ext_resource type="Texture2D" uid="uid://bh7bnn2jy31pv" path="res://Assets/updatedMenu.png" id="3_olgm7"]
+[ext_resource type="PackedScene" uid="uid://bihx44vk0m75f" path="res://Level/L1V3.scn" id="4_7fiih"]
 [ext_resource type="Theme" uid="uid://knwwieaj6wes" path="res://UI/main_theme.tres" id="4_flpcr"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nnhq3"]
@@ -69,6 +72,9 @@ layout_mode = 3
 anchors_preset = 0
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_dvdtt")
+nextRoom1 = ExtResource("2_7of4y")
+nextRoom2 = ExtResource("3_lrjb5")
+nextRoom3 = ExtResource("4_7fiih")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=586446067]
 layout_mode = 0
