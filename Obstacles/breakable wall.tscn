@@ -1,12 +1,13 @@
 [gd_scene format=3 uid="uid://c4yi1gpo0vpmv"]
 
-[ext_resource type="Script" uid="uid://baofgsv4lov3r" path="res://breakable_wall.gd" id="1_112cu"]
+[ext_resource type="Script" uid="uid://baofgsv4lov3r" path="res://Obstacles/breakable_wall.gd" id="1_112cu"]
 [ext_resource type="Texture2D" uid="uid://b6gs7ttv74ggr" path="res://Obstacles/wall.png" id="2_44uk4"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
+size = Vector2(60.010345, 60)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuo41"]
-size = Vector2(20.279358, 22.068968)
+size = Vector2(59.803413, 60.000008)
 
 [node name="Node2D" type="Node2D" unique_id=1044835346 groups=["Destroyable"]]
 scale = Vector2(9.665, 1.45)
@@ -17,6 +18,8 @@ collision_layer = 81
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1234456457 groups=["Destroyable"]]
+position = Vector2(0, -5.172411)
+scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_af25e")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1751634012 groups=["Destroyable"]]
@@ -24,6 +27,7 @@ collision_layer = 81
 collision_mask = 64
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=788420808 groups=["Destroyable"]]
+position = Vector2(0, -5.172413)
 scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_tuo41")
 

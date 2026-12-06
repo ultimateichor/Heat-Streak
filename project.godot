@@ -50,6 +50,8 @@ Melee=""
 UI=""
 Bullets=""
 Shield=""
+Destroyable=""
+Destroy=""
 
 [gui]
 
