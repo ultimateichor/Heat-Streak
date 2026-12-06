@@ -1,0 +1,49 @@
+[gd_scene format=3 uid="uid://vfuwqfbd2jgw"]
+
+[ext_resource type="Script" path="res://Boss1Actions/Trice.gd" id="1_e0na8"]
+[ext_resource type="PackedScene" uid="uid://cm4qgtinabgin" path="res://Enemies/BossBullet.tscn" id="2_5g54i"]
+[ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_c1n1t"]
+[ext_resource type="Texture2D" path="res://Assets/boss1.png" id="4_r0gso"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3lat"]
+size = Vector2(221, 97)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
+size = Vector2(224, 96)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1825160351 groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 21
+motion_mode = 1
+script = ExtResource("1_e0na8")
+bullet_scene = ExtResource("2_5g54i")
+knockback_recovery = 150.0
+maxEnemyHealth = 500
+enemyDamage = 50
+SPEED = 100
+big_health_pickup = ExtResource("3_c1n1t")
+big_health_drop_chance = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_q3lat")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669331841]
+position = Vector2(0, -1.0728836e-06)
+rotation = 3.1415927
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("4_r0gso")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=56399267 groups=["Enemy"]]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=240869863 groups=["Enemy"]]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_af25e")
+
+[node name="DamageTimer" type="Timer" parent="." unique_id=891839855]
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=284749362]
+
+[connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
