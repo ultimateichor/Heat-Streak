@@ -16,6 +16,9 @@ var orbit_angle := 0.0
 var orbit_dir := 1.0     
 var my_distance := 0.0
 
+@export var bullet_count: int = 5
+@export var spread_angle_degrees: float = 45.0
+
 func _ready() -> void:
 	super()
 	add_to_group("RangedEnemy")
@@ -74,3 +77,20 @@ func _shoot(direction: Vector2) -> void:
 	bullet.rotation = direction.angle()
 	bullet.velocity = direction * bulletSpeed
 	bullet.damage = enemyDamage
+
+#func shoot_spread(direction: Vector2) -> void:
+	#var base_direction: Vector2 = $Muzzle.global_position.direction_to(direction)
+	#var spread_rad: float = deg_to_rad(spread_angle_degrees)
+	#var start_angle: float = -spread_rad / 2.0
+	#var angle_step: float = spread_rad / max(1, bullet_count - 1)
+	#
+	#
+	#for i in range(bullet_count):
+		#var bullet = bullet.instantiate()
+		#var current_offset: float = start_angle + (angle_step * i)
+		#
+		#bullet.global_position = $Muzzle.global_position
+		#bullet.direction = base_direction.rotated(current_offset)
+		#get_tree().current_scene.add_child(bullet)
+func _process(delta) :
+	$ProgressBar.value = enemyHealth
