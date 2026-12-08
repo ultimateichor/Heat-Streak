@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://vfuwqfbd2jgw"]
+
+[ext_resource type="Script" uid="uid://b3qq278wdw320" path="res://Enemies/Trice.gd" id="1_6mkcc"]
+[ext_resource type="PackedScene" uid="uid://cm4qgtinabgin" path="res://Enemies/BossBullet.tscn" id="2_rgk0e"]
+[ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_h673u"]
+[ext_resource type="Texture2D" uid="uid://ccfjorxe7pcvi" path="res://Assets/boss1.png" id="4_w7t0d"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3lat"]
+size = Vector2(221, 97)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
+size = Vector2(224, 96)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6mkcc"]
+bg_color = Color(0.45882353, 0, 0.03137255, 0.40392157)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rgk0e"]
+bg_color = Color(3.7541986e-06, 0.68564373, 0.69357336, 1)
+
+[node name="Enemy" type="CharacterBody2D" unique_id=1825160351 groups=["Enemy"]]
+collision_layer = 4
+collision_mask = 21
+motion_mode = 1
+script = ExtResource("1_6mkcc")
+bullet = ExtResource("2_rgk0e")
+fireRate = 0.5
+bulletSpeed = 300
+separation_radius = 60.0
+knockback_recovery = 5000.0
+maxEnemyHealth = 3000
+enemyDamage = 20
+SPEED = 125
+big_health_pickup = ExtResource("3_h673u")
+big_health_drop_chance = 1.0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104]
+position = Vector2(1.5, 0.5)
+shape = SubResource("RectangleShape2D_q3lat")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669331841]
+position = Vector2(0, -1.0728836e-06)
+rotation = 3.1415927
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("4_w7t0d")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=56399267 groups=["Enemy"]]
+collision_layer = 64
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=240869863 groups=["Enemy"]]
+position = Vector2(1, 1)
+shape = SubResource("RectangleShape2D_af25e")
+
+[node name="DamageTimer" type="Timer" parent="." unique_id=891839855]
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=284749362]
+
+[node name="ProgressBar" type="ProgressBar" parent="." unique_id=557490671]
+offset_left = -55.0
+offset_top = -4.0
+offset_right = 29.0
+offset_bottom = 6.0
+theme_override_colors/font_color = Color(1, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+theme_override_styles/background = SubResource("StyleBoxFlat_6mkcc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_rgk0e")
+max_value = 3000.0
+show_percentage = false
+
+[connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

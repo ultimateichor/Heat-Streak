@@ -4,7 +4,7 @@ extends Area2D
 @export var lifetime := 10.0
 @export var piercing = false
 
-
+var direction: Vector2 = Vector2.ZERO
 var velocity = Vector2.ZERO
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
