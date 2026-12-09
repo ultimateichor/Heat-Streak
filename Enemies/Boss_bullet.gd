@@ -22,7 +22,10 @@ func _on_area_entered(area: Area2D) -> void:
 		if area.get_parent().currentHealth > 0:
 			area.get_parent()._take_damage(damage, type)
 			queue_free()
-
+	if area.is_in_group("Destroyable"):
+		area.get_parent()._destroy()
+		queue_free()
+		return
 
 func _on_body_entered(body: Node2D) -> void:
 	if !body.is_in_group("Enemy") and !body.is_in_group("Player"):

@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bj85r0phnu2qk"]
+
+[ext_resource type="Texture2D" uid="uid://b6gs7ttv74ggr" path="res://Obstacles/wall.png" id="1_s1vn6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uf66c"]
+
+[node name="Actualfuckingwall" type="StaticBody2D" unique_id=1458981961 groups=["Level_Pathfinding"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1876090203]
+scale = Vector2(3, 3)
+shape = SubResource("RectangleShape2D_uf66c")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=416187670]
+position = Vector2(0, 5)
+texture = ExtResource("1_s1vn6")
