@@ -48,7 +48,9 @@ shape = SubResource("RectangleShape2D_af25e")
 [node name="DamageTimer" type="Timer" parent="." unique_id=891839855]
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1357331452]
+simplify_path = true
 avoidance_enabled = true
+time_horizon_obstacles = 1.0
 
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

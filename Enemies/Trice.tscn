@@ -2,7 +2,6 @@
 
 [ext_resource type="Script" uid="uid://b3qq278wdw320" path="res://Enemies/Trice.gd" id="1_6mkcc"]
 [ext_resource type="PackedScene" uid="uid://cm4qgtinabgin" path="res://Enemies/BossBullet.tscn" id="2_rgk0e"]
-[ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_h673u"]
 [ext_resource type="Texture2D" uid="uid://ccfjorxe7pcvi" path="res://Assets/boss1.png" id="4_w7t0d"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3lat"]
@@ -23,14 +22,12 @@ collision_mask = 21
 motion_mode = 1
 script = ExtResource("1_6mkcc")
 bullet = ExtResource("2_rgk0e")
-fireRate = 1.0
-knockback_recovery = 9000.0
+playerDistance = 250
+fireRate = 0.75
+bulletSpeed = 150
 maxEnemyHealth = 3000
 enemyDamage = 20
-SPEED = 200
-move_speed = 150.0
-big_health_pickup = ExtResource("3_h673u")
-big_health_drop_chance = 1.0
+SPEED = 150
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104]
 position = Vector2(1.5, 0.5)
