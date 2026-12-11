@@ -96,11 +96,6 @@ func _physics_process(delta: float) -> void:
 			if !GameManager.selected_vehicle == 2:
 				GameManager._select_vehicle(2)
 				_equip_loadout(GameManager.selected_vehicle)
-	elif Input.is_action_just_pressed("Jet"):
-		if GameManager.unlocked_vehicles.has(3):
-			if !GameManager.selected_vehicle == 3:
-				GameManager._select_vehicle(3)
-				_equip_loadout(GameManager.selected_vehicle)
 	
 	if Input.is_action_just_pressed("Transform"):
 		_transform()

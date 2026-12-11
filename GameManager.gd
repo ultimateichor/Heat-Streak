@@ -21,7 +21,7 @@ var wheel_open := false
 
 const ROBOT_SCENE := "res://Player/Player.tscn"
 const VEHICLE_SCENES := [
-	"res://Player/Vehicles/Car.tscn","res://Player/Vehicles/Heli.tscn","res://Player/Vehicles/Tank.tscn","res://Player/Vehicles/Drill.tscn"
+	"res://Player/Vehicles/Car.tscn","res://Player/Vehicles/Heli.tscn","res://Player/Vehicles/Tank.tscn"
 ]
 
 var weapon_upgrades := {}
