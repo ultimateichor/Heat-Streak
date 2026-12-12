@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://vfuwqfbd2jgw"]
+[gd_scene format=3 uid="uid://cn3u04ksm86mf"]
 
 [ext_resource type="Script" path="res://Boss1Actions/Trice.gd" id="1_e0na8"]
 [ext_resource type="PackedScene" uid="uid://cm4qgtinabgin" path="res://Enemies/BossBullet.tscn" id="2_5g54i"]
