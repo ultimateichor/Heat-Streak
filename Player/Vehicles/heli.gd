@@ -1,5 +1,9 @@
 extends Player
+@onready var transformAni = $Transform
 
+func _ready():
+	super()
+	_play_transform_ani()
 
 func _shoot_primary():
 	pass
@@ -14,3 +18,13 @@ func _take_damage(amount: int, type: int) -> void:
 	UI._decrease_health(currentHealth)
 	if currentHealth <= 0:
 		_die()
+
+
+func _on_area_2d_2_area_entered(area: Area2D) -> void:
+	canTransform = false
+	print("Pingus")
+
+
+func _on_area_2d_2_area_exited(area: Area2D) -> void:
+	canTransform = true
+	print("Bitch")
