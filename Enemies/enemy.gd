@@ -28,7 +28,8 @@ func _physics_process(delta: float) -> void:
 	var new_velocity: Vector2 = current_position.direction_to(next_path_position)
 	nav_agent.velocity = new_velocity 
 	update_target_position(player.global_transform.origin)
-	
+	if player: 
+		look_at(player.global_position)
 func _enemy_take_damage(damage: int) -> void:
 	if enemyHealth > 0:
 		enemyHealth -= damage
