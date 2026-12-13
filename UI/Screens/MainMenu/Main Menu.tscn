@@ -9,6 +9,54 @@
 [ext_resource type="Texture2D" uid="uid://bh7bnn2jy31pv" path="res://Assets/updatedMenu.png" id="3_olgm7"]
 [ext_resource type="PackedScene" uid="uid://bihx44vk0m75f" path="res://Level/L1V3.scn" id="4_7fiih"]
 [ext_resource type="Theme" uid="uid://knwwieaj6wes" path="res://UI/main_theme.tres" id="4_flpcr"]
+[ext_resource type="Texture2D" uid="uid://b3owmjd4j5jda" path="res://Assets/menu1.png" id="7_8jjhm"]
+[ext_resource type="Texture2D" uid="uid://qgivrsy3volm" path="res://Assets/menu2.png" id="8_ye8q5"]
+[ext_resource type="Texture2D" uid="uid://ddrhox15d3p4o" path="res://Assets/menu3.png" id="9_jm6vm"]
+[ext_resource type="Texture2D" uid="uid://57r82c0lbm5l" path="res://Assets/menu4.png" id="10_o7w41"]
+[ext_resource type="Texture2D" uid="uid://lfsljuqciwlk" path="res://Assets/menu5.png" id="11_awyf0"]
+[ext_resource type="Texture2D" uid="uid://cq7avoly4r7ag" path="res://Assets/menu6.png" id="12_bgk1f"]
+[ext_resource type="Texture2D" uid="uid://1uecm2age467" path="res://Assets/menu7.png" id="13_d5lc3"]
+[ext_resource type="Texture2D" uid="uid://cpvl7g3otakel" path="res://Assets/menu8.png" id="14_1q4tr"]
+[ext_resource type="Texture2D" uid="uid://dweft0mukggot" path="res://Assets/menu9.png" id="15_wlnyd"]
+[ext_resource type="Texture2D" uid="uid://dce4vhwnmfory" path="res://Assets/menu10.png" id="16_aomqw"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
+animations = [{
+"frames": [{
+"duration": 0.9,
+"texture": ExtResource("7_8jjhm")
+}, {
+"duration": 0.9,
+"texture": ExtResource("8_ye8q5")
+}, {
+"duration": 0.9,
+"texture": ExtResource("9_jm6vm")
+}, {
+"duration": 0.9,
+"texture": ExtResource("10_o7w41")
+}, {
+"duration": 0.9,
+"texture": ExtResource("11_awyf0")
+}, {
+"duration": 0.9,
+"texture": ExtResource("12_bgk1f")
+}, {
+"duration": 0.9,
+"texture": ExtResource("13_d5lc3")
+}, {
+"duration": 0.9,
+"texture": ExtResource("14_1q4tr")
+}, {
+"duration": 0.9,
+"texture": ExtResource("15_wlnyd")
+}, {
+"duration": 0.9,
+"texture": ExtResource("16_aomqw")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="LabelSettings" id="LabelSettings_nnhq3"]
 font_color = Color(1, 0, 0, 1)
@@ -86,14 +134,23 @@ texture = ExtResource("3_olgm7")
 expand_mode = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="TextureRect" unique_id=2132439429]
+visible = false
 position = Vector2(252.82303, 110.66667)
 scale = Vector2(5.173304, 3.427673)
 texture = ExtResource("2_kdxb7")
 
 [node name="Sprite2D2" type="Sprite2D" parent="TextureRect" unique_id=606796369]
+visible = false
 position = Vector2(253.33342, 108.66667)
 scale = Vector2(7.9999995, 8)
 texture = ExtResource("3_olgm7")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="TextureRect" unique_id=42825094]
+position = Vector2(253.33337, 108.666695)
+scale = Vector2(8, 8)
+sprite_frames = SubResource("SpriteFrames_af25e")
+autoplay = "default"
+frame_progress = 0.6300981
 
 [node name="Sprite2D2" type="Sprite2D" parent="." unique_id=187169505]
 visible = false
@@ -123,6 +180,7 @@ layout_mode = 2
 text = "Quit"
 
 [node name="ManButton" type="Button" parent="." unique_id=997812766]
+visible = false
 layout_mode = 0
 offset_left = 1252.0
 offset_top = 20.0

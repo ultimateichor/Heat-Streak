@@ -18,6 +18,7 @@ var player: CharacterBody2D
 var UI: Control
 var is_dead := false
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
+@export var isBoss = false
 
 
 func _ready() -> void:
@@ -54,6 +55,8 @@ func _enemy_take_damage(damage: int) -> void:
 func _enemy_die() -> void:
 	if is_dead:
 		return
+	if isBoss:
+		UI._killed_boss()
 	is_dead = true
 	_drop_loot()
 	UI.enemiesNeeded -= 1
