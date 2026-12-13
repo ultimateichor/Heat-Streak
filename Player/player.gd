@@ -120,8 +120,12 @@ func _physics_process(delta: float) -> void:
 func _move(direction: Vector2, delta: float) -> void:
 	if direction.length() > 0.3:
 		velocity = direction * SPEED
+		if isRobot:
+			currentSprite.play()
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
+		if isRobot:
+			currentSprite.stop()
 		
 func _aim(direction: Vector2, delta: float) -> void:
 	var aim := Input.get_vector("Look Left", "Look Right", "Look Up", "Look Down")
@@ -266,6 +270,7 @@ func _swap_to(path: String) -> void:
 
 
 func _play_transform_ani():
+	print("pingus")
 	var currentSprites = $MainSprites
 	var currentTransformAni = $Transform
 	currentTransformAni.play()

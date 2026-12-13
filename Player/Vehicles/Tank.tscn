@@ -3,27 +3,99 @@
 [ext_resource type="Script" uid="uid://dd6y64vxq4qli" path="res://Player/Vehicles/tank.gd" id="1_f8xft"]
 [ext_resource type="Texture2D" uid="uid://c82in2lya7sdb" path="res://Assets/New Piskel (5).png" id="2_ycwus"]
 [ext_resource type="Texture2D" uid="uid://c7tvgw8u7yotx" path="res://Assets/tankBody.png" id="2_yuluh"]
+[ext_resource type="Texture2D" uid="uid://cywo3oib06k4j" path="res://Assets/tanktredr.png" id="3_74xp2"]
 [ext_resource type="PackedScene" uid="uid://ctjxhfrs5am37" path="res://Player/Weapons/base_weapon.tscn" id="3_586fk"]
-[ext_resource type="Texture2D" uid="uid://c372rkp771arq" path="res://Assets/heliBlade1.png" id="3_jw11h"]
-[ext_resource type="Texture2D" uid="uid://i3f7tsvyc3p2" path="res://Assets/heliBlade2.png" id="4_jc2ie"]
+[ext_resource type="Texture2D" uid="uid://b8ki47rke6vpi" path="res://Assets/tanktredr2.png" id="4_yn8a6"]
+[ext_resource type="Texture2D" uid="uid://c15scm6na252o" path="res://Assets/tanktredr3.png" id="5_6ovic"]
 [ext_resource type="PackedScene" uid="uid://dycrsj6awu04b" path="res://Player/Weapons/tank_bullet.tscn" id="5_586fk"]
 [ext_resource type="Texture2D" uid="uid://csskk6u42g27g" path="res://Assets/tankBarrel.png" id="5_bofse"]
+[ext_resource type="Texture2D" uid="uid://cr1sfhpsh8obk" path="res://Assets/tanktredr4.png" id="6_f8qpa"]
+[ext_resource type="Texture2D" uid="uid://ds20ytpoei3ht" path="res://Assets/tanktredr5.png" id="7_k1q5j"]
 [ext_resource type="Texture2D" uid="uid://42s6sfbtcf6j" path="res://Assets/tankbot-tank.png" id="8_7ty7a"]
+[ext_resource type="Texture2D" uid="uid://baukrsfrfrpko" path="res://Assets/tanktredr6.png" id="8_umxv5"]
 [ext_resource type="Texture2D" uid="uid://5dx773rmpbmn" path="res://Assets/tankbot-tank2.png" id="9_m56el"]
+[ext_resource type="Texture2D" uid="uid://bqwm7ywuhals1" path="res://Assets/tanktredr7.png" id="9_yb5na"]
+[ext_resource type="Texture2D" uid="uid://dtsrbnv338027" path="res://Assets/tanktredr8.png" id="10_715ri"]
 [ext_resource type="Texture2D" uid="uid://ckromt2d61mql" path="res://Assets/tankbot-tank3.png" id="10_q04j7"]
+[ext_resource type="Texture2D" uid="uid://cihsr2rt3nbgq" path="res://Assets/tanktredr9.png" id="11_oh07x"]
 [ext_resource type="Texture2D" uid="uid://xivah8vjbwoi" path="res://Assets/tankbot-tank4.png" id="11_usjeb"]
+[ext_resource type="Texture2D" uid="uid://bowg3i2o6jps6" path="res://Assets/tanktredl.png" id="12_xktwl"]
+[ext_resource type="Texture2D" uid="uid://mo42v5x32mrr" path="res://Assets/tanktredl2.png" id="13_xuc8g"]
+[ext_resource type="Texture2D" uid="uid://xab1125g7147" path="res://Assets/tanktredl3.png" id="14_i0fsa"]
+[ext_resource type="Texture2D" uid="uid://bnfu0yyf0y4xs" path="res://Assets/tanktredl4.png" id="15_8fst6"]
+[ext_resource type="Texture2D" uid="uid://bq1mthopvg3ih" path="res://Assets/tanktredl5.png" id="16_hy6p0"]
+[ext_resource type="Texture2D" uid="uid://bc35bpeng2er0" path="res://Assets/tanktredl6.png" id="17_hruhm"]
+[ext_resource type="Texture2D" uid="uid://ckn7gxw8dyrey" path="res://Assets/tanktredl7.png" id="18_nu2a3"]
+[ext_resource type="Texture2D" uid="uid://beqsm00csggvb" path="res://Assets/tanktredl8.png" id="19_iio3c"]
+[ext_resource type="Texture2D" uid="uid://b1m5d2l3cl3yw" path="res://Assets/tanktredl9.png" id="20_jgdhy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
-size = Vector2(70, 80)
+size = Vector2(83, 94)
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_yuluh"]
 animations = [{
 "frames": [{
-"duration": 0.5,
-"texture": ExtResource("3_jw11h")
+"duration": 0.7,
+"texture": ExtResource("3_74xp2")
 }, {
-"duration": 0.5,
-"texture": ExtResource("4_jc2ie")
+"duration": 0.7,
+"texture": ExtResource("4_yn8a6")
+}, {
+"duration": 0.7,
+"texture": ExtResource("5_6ovic")
+}, {
+"duration": 0.7,
+"texture": ExtResource("6_f8qpa")
+}, {
+"duration": 0.7,
+"texture": ExtResource("7_k1q5j")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_umxv5")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_yb5na")
+}, {
+"duration": 0.7,
+"texture": ExtResource("10_715ri")
+}, {
+"duration": 0.7,
+"texture": ExtResource("11_oh07x")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("12_xktwl")
+}, {
+"duration": 0.7,
+"texture": ExtResource("13_xuc8g")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_i0fsa")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_8fst6")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_hy6p0")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_hruhm")
+}, {
+"duration": 0.7,
+"texture": ExtResource("18_nu2a3")
+}, {
+"duration": 0.7,
+"texture": ExtResource("19_iio3c")
+}, {
+"duration": 0.7,
+"texture": ExtResource("20_jgdhy")
 }],
 "loop": 1,
 "name": &"default",
@@ -61,59 +133,72 @@ SPEED = 300.0
 isRobot = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=804397636]
+position = Vector2(3, -3)
 shape = SubResource("RectangleShape2D_af25e")
 
 [node name="Node2D" type="Node2D" parent="." unique_id=8602036]
+position = Vector2(19, 0)
 
 [node name="RotationTimer" type="Timer" parent="." unique_id=1899031143]
 wait_time = 3.0
 
 [node name="Area2D" type="Area2D" parent="." unique_id=235330107 groups=["Player"]]
+position = Vector2(19, 0)
 collision_layer = 32
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=510006997]
+position = Vector2(-16, -3)
 shape = SubResource("RectangleShape2D_af25e")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=2050933388]
 wait_time = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=573628744]
+visible = false
 position = Vector2(-16, -1.0000001)
 rotation = 1.5707964
 scale = Vector2(4.64382, 4.64382)
 texture = ExtResource("2_ycwus")
 
 [node name="MainSprites" type="Node2D" parent="." unique_id=1312077667]
+visible = false
+position = Vector2(19, 0)
+
+[node name="TredsRight" type="AnimatedSprite2D" parent="MainSprites" unique_id=326394413]
+sprite_frames = SubResource("SpriteFrames_yuluh")
+frame = 6
+frame_progress = 0.6056137
+
+[node name="TredsLeft" type="AnimatedSprite2D" parent="MainSprites" unique_id=1487474260]
+sprite_frames = SubResource("SpriteFrames_af25e")
+frame = 8
+frame_progress = 0.8261755
 
 [node name="Tank" type="Sprite2D" parent="MainSprites" unique_id=1251701489]
 texture = ExtResource("2_yuluh")
 
-[node name="Blades" type="AnimatedSprite2D" parent="MainSprites" unique_id=326394413]
-visible = false
-sprite_frames = SubResource("SpriteFrames_yuluh")
-autoplay = "default"
+[node name="Cannon" type="Node2D" parent="MainSprites" unique_id=564982243]
+position = Vector2(-19, 0)
 
-[node name="Transform" type="AnimatedSprite2D" parent="." unique_id=805519070]
-sprite_frames = SubResource("SpriteFrames_jw11h")
-
-[node name="Cannon" type="Node2D" parent="." unique_id=564982243]
-
-[node name="CannonSprite" type="Sprite2D" parent="Cannon" unique_id=775638560]
+[node name="CannonSprite" type="Sprite2D" parent="MainSprites/Cannon" unique_id=775638560]
 position = Vector2(0, 2)
 texture = ExtResource("5_bofse")
 
-[node name="Muzzle" type="Marker2D" parent="Cannon/CannonSprite" unique_id=1245211178]
+[node name="Muzzle" type="Marker2D" parent="MainSprites/Cannon/CannonSprite" unique_id=1245211178]
 position = Vector2(56, -1.9999999)
 rotation = 1.5707964
 
-[node name="BaseWeapon" parent="Cannon/CannonSprite" unique_id=1133059679 instance=ExtResource("3_586fk")]
+[node name="BaseWeapon" parent="MainSprites/Cannon/CannonSprite" unique_id=1133059679 instance=ExtResource("3_586fk")]
 position = Vector2(56, -1.9999999)
 bullet_scene = ExtResource("5_586fk")
 range = 0.8
 fire_rate = 10.0
 damage = 50
 automatic = false
+
+[node name="Transform" type="AnimatedSprite2D" parent="." unique_id=805519070]
+sprite_frames = SubResource("SpriteFrames_jw11h")
 
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]
