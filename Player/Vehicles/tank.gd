@@ -12,14 +12,11 @@ extends Player
 @export var ramMaxAngle := 70.0 
 var currentGrip = grip
 var cannonAngle = 0
-@onready var transformAni = $Transform
 	
 	
 func _ready() -> void:
 	super()
-	cannonAngle = $MainSprites/Cannon.global_rotation
-	_play_transform_ani()
-	await $Transform.animation_finished
+	cannonAngle = $Cannon.global_rotation
 
 func _move(direction: Vector2, delta: float) -> void:
 	var throttle = Input.get_axis("Down", "Up")
@@ -37,7 +34,6 @@ func _move(direction: Vector2, delta: float) -> void:
 			velocity += nose * throttle * acceleration * delta
 		if throttle < 0:
 			velocity += nose * throttle * (acceleration/2) * delta
-			
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, friction * delta)
 	velocity = velocity.limit_length(SPEED)
@@ -45,31 +41,6 @@ func _move(direction: Vector2, delta: float) -> void:
 	var forward_speed = velocity.dot(nose)
 	var speed_factor = clampf(absf(forward_speed)/ SPEED, 0.0,1.0)
 	rotation += steer * steerSpeed * delta
-	
-	if throttle != 0:
-		if throttle > 0:
-			$MainSprites/TredsRight.play()
-			$MainSprites/TredsLeft.play()
-		if throttle < 0:
-			$MainSprites/TredsLeft.play_backwards()
-			$MainSprites/TredsRight.play_backwards()
-	elif throttle != 0 and steer != 0:
-		if throttle > 0 and steer > 0:
-			$MainSprites/TredsRight.play()
-			$MainSprites/TredsLeft.play_backwards()
-		if throttle < 0 and steer < 0:
-			$MainSprites/TredsRight.play_backwards()
-			$MainSprites/TredsLeft.play()
-	elif steer != 0:
-		if steer > 0:
-			$MainSprites/TredsRight.play()
-			$MainSprites/TredsLeft.play_backwards()
-		if steer < 0:
-			$MainSprites/TredsRight.play_backwards()
-			$MainSprites/TredsLeft.play()
-	else:
-		$MainSprites/TredsRight.stop()
-		$MainSprites/TredsLeft.stop()
 	
 	nose = Vector2.from_angle(rotation)
 	forward_speed = velocity.dot(nose)
@@ -102,11 +73,11 @@ func _aim(direction: Vector2, delta: float) -> void:
 	if using_controller:
 		cannonAngle = lerp_angle(cannonAngle, target_angle, TURN_SPEED * delta)
 	else:
-		cannonAngle = (get_global_mouse_position() - $MainSprites/Cannon.global_position).angle()
-	$MainSprites/Cannon.global_rotation = cannonAngle
+		cannonAngle = (get_global_mouse_position() - $Cannon.global_position).angle()
+	$Cannon.global_rotation = cannonAngle
 	
 func _shoot_primary():
-	$MainSprites/Cannon/CannonSprite/BaseWeapon._try_fire(Input.is_action_just_pressed("Special"))
+	$Cannon/CannonSprite/BaseWeapon._try_fire(Input.is_action_just_pressed("Special"))
 
 func _shoot_secondary():
 	pass

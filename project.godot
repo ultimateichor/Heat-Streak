@@ -52,7 +52,6 @@ Bullets=""
 Shield=""
 Destroyable=""
 Destroy=""
-Boss=""
 
 [gui]
 
