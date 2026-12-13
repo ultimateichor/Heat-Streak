@@ -13,6 +13,7 @@ var enemiesKilled
 @export var nextRoom1 : PackedScene
 @export var nextRoom2 : PackedScene
 @export var nextRoom3 : PackedScene
+@export var bossRoom = false
 
 var winCheck = false
 # Called when the node enters the scene tree for the first time.
@@ -26,7 +27,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	winCounter.text = ("Enemies Left: " + str(enemiesNeeded))
-	if enemiesNeeded <= 0 and winCheck == false:
+	if enemiesNeeded <= 0 and winCheck == false and bossRoom == false:
 		winCheck = true
 		winCounter.text = str("Win")
 		# Land animation / walk off time
@@ -59,5 +60,16 @@ func _choose_next_room():
 			nextRoom = nextRoom2
 		2:
 			nextRoom = nextRoom3
+			
+func _killed_boss():
+	winCheck = true
+	winCounter.text = str("Win")
+	# Land animation / walk off time
+		
+		#await get_tree().create_timer(1.0).timeout
+	#	await %ColorRect._fadeOut()
+	var roomPath = nextRoom.get_path()
+	GameManager._end_game()
+	get_tree().change_scene_to_file(roomPath)
 
 	

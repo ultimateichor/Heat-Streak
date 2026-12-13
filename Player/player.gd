@@ -29,6 +29,8 @@ var primaryCooldown
 var secondaryCooldown
 
 @export var limitUsage = true
+var canTransform = true
+var currentSprite
 
 
 func _ready() -> void:
@@ -118,8 +120,12 @@ func _physics_process(delta: float) -> void:
 func _move(direction: Vector2, delta: float) -> void:
 	if direction.length() > 0.3:
 		velocity = direction * SPEED
+		if isRobot:
+			currentSprite.play()
 	else:
 		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
+		if isRobot:
+			currentSprite.stop()
 		
 func _aim(direction: Vector2, delta: float) -> void:
 	var aim := Input.get_vector("Look Left", "Look Right", "Look Up", "Look Down")
@@ -189,6 +195,20 @@ func _equip_loadout(index: int) -> void:
 			var current = loadouts[index]
 			primaryWeapon = current.get_node_or_null("Primary")
 			secondaryWeapon = current.get_node_or_null("Secondary")
+			currentSprite = current.get_node_or_null("PlayerSprite")
+			currentSprite.visible = true
+			#_change_robot_sprite(index)
+			
+func _change_robot_sprite(index: int):
+	if has_node("Sprites"):
+		var sprites = $Sprites.get_children()
+		if index <= sprites.size():
+			for i in sprites.size():
+				var active: bool = (i == index)
+				if active:
+					sprites[i].visible = true
+				else:
+					sprites[i].visible = false
 	
 	
 	
@@ -197,7 +217,13 @@ func _transform() -> void:
 		if GameManager.unlocked_vehicles.is_empty():
 			return
 		_swap_to(GameManager.VEHICLE_SCENES[GameManager.selected_vehicle])
-	else:
+	elif canTransform:
+		var currentSprites = $MainSprites
+		var currentTransformAni = $Transform
+		currentSprites.visible = false
+		currentTransformAni.visible = true
+		currentTransformAni.play_backwards()
+		await currentTransformAni.animation_finished
 		_swap_to(GameManager.ROBOT_SCENE)
 
 
@@ -243,7 +269,15 @@ func _swap_to(path: String) -> void:
 	queue_free()
 
 
-	
+func _play_transform_ani():
+	print("pingus")
+	var currentSprites = $MainSprites
+	var currentTransformAni = $Transform
+	currentTransformAni.play()
+	await currentTransformAni.animation_finished
+	currentTransformAni.visible = false
+	currentSprites.visible = true
+
 func _restore_health(amount: int):
 	if currentHealth < maxHealth:
 		currentHealth = min(currentHealth + amount, maxHealth)

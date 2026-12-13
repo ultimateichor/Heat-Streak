@@ -2,10 +2,34 @@
 
 [ext_resource type="Script" uid="uid://oy1r4aa2sn0n" path="res://Player/Vehicles/car.gd" id="1_qg101"]
 [ext_resource type="Texture2D" uid="uid://j2msthjb76v4" path="res://Assets/car.png" id="2_rxocv"]
+[ext_resource type="Texture2D" uid="uid://365yv0tay2u" path="res://Assets/carobot-car4.png" id="3_bab5g"]
 [ext_resource type="PackedScene" uid="uid://ctjxhfrs5am37" path="res://Player/Weapons/base_weapon.tscn" id="3_larho"]
+[ext_resource type="Texture2D" uid="uid://ckalca2vf3ojh" path="res://Assets/carobot-car3.png" id="4_8qsuc"]
+[ext_resource type="Texture2D" uid="uid://e7k6nn3lfc8s" path="res://Assets/carobot-car2.png" id="5_mf5if"]
+[ext_resource type="Texture2D" uid="uid://blwxgt04jg1gm" path="res://Assets/carobot-car.png" id="6_0aavp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
 size = Vector2(70, 80)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_km0wt"]
+animations = [{
+"frames": [{
+"duration": 0.3,
+"texture": ExtResource("3_bab5g")
+}, {
+"duration": 0.3,
+"texture": ExtResource("4_8qsuc")
+}, {
+"duration": 0.3,
+"texture": ExtResource("5_mf5if")
+}, {
+"duration": 0.3,
+"texture": ExtResource("6_0aavp")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rxocv"]
 size = Vector2(28, 93)
@@ -41,8 +65,20 @@ shape = SubResource("RectangleShape2D_af25e")
 wait_time = 2.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=573628744]
+visible = false
 position = Vector2(-1, 4)
 texture = ExtResource("2_rxocv")
+
+[node name="MainSprites" type="Node2D" parent="." unique_id=985868789]
+visible = false
+
+[node name="Car" type="Sprite2D" parent="MainSprites" unique_id=403579547]
+texture = ExtResource("2_rxocv")
+
+[node name="Transform" type="AnimatedSprite2D" parent="." unique_id=1480336690]
+sprite_frames = SubResource("SpriteFrames_km0wt")
+frame = 3
+frame_progress = 1.0
 
 [node name="BaseWeapon" parent="." unique_id=1133059679 instance=ExtResource("3_larho")]
 

@@ -4,6 +4,7 @@ extends "res://Player/Weapons/bullet.gd"
 @export var minDamagePercent := 0.6
 @export var explosionKnockback := 1200.0
 @export var minKnockbackPercent := 1
+@export var isTank = true
 
 var explode = false
 var hit_enemies: Array = []
@@ -39,13 +40,13 @@ func _on_area_entered(area: Area2D) -> void:
 		if enemy.enemyHealth > 0:
 			enemy._enemy_take_damage(damage)
 		_explode()
-	if area.is_in_group("Destroyable"):
+	if area.is_in_group("Destroyable") and isTank:
 		area.get_parent()._destroy()
 		_explode()
 		return
 
 func _on_area_2d_area_entered(area: Area2D) -> void:
-	if area.is_in_group("Destroyable"):
+	if area.is_in_group("Destroyable") and isTank:
 		area.get_parent()._destroy()
 		return
 	if not area.is_in_group("Enemy"):
