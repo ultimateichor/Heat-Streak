@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://c4yi1gpo0vpmv"]
 
 [ext_resource type="Script" uid="uid://baofgsv4lov3r" path="res://Obstacles/breakable_wall.gd" id="1_112cu"]
-[ext_resource type="Texture2D" uid="uid://b6gs7ttv74ggr" path="res://Obstacles/wall.png" id="2_44uk4"]
+[ext_resource type="Texture2D" uid="uid://c7worakj7fu1h" path="res://Obstacles/breakable goes here.png" id="2_q2pq1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
 size = Vector2(60.010345, 60)
@@ -32,6 +32,6 @@ scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_tuo41")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=438825412]
-texture = ExtResource("2_44uk4")
+texture = ExtResource("2_q2pq1")
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

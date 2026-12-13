@@ -12,6 +12,7 @@ collision_layer = 0
 collision_mask = 81
 script = ExtResource("1_xhru0")
 explosionKnockback = 800.0
+isTank = false
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1987746618]
 scale = Vector2(1.5, 1.5)

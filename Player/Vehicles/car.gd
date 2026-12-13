@@ -11,6 +11,11 @@ extends Player
 @export var ramMinAngle := 30.0 
 @export var ramMaxAngle := 70.0 
 var currentGrip = grip
+@onready var transformAni = $Transform
+
+func _ready():
+	super()
+	_play_transform_ani()
 	
 func _move(direction: Vector2, delta: float) -> void:
 	var throttle
