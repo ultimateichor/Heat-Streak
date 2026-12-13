@@ -20,11 +20,11 @@ func _take_damage(amount: int, type: int) -> void:
 		_die()
 
 
-func _on_area_2d_2_area_entered(area: Area2D) -> void:
+func _on_area_2d_2_body_entered(body: Node2D) -> void:
 	canTransform = false
 	print("Pingus")
 
 
-func _on_area_2d_2_area_exited(area: Area2D) -> void:
+func _on_area_2d_2_body_exited(body: Node2D) -> void:
 	canTransform = true
 	print("Bitch")

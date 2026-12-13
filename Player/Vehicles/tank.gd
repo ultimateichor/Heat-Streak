@@ -12,11 +12,13 @@ extends Player
 @export var ramMaxAngle := 70.0 
 var currentGrip = grip
 var cannonAngle = 0
+@onready var transformAni = $Transform
 	
 	
 func _ready() -> void:
 	super()
 	cannonAngle = $Cannon.global_rotation
+	_play_transform_ani()
 
 func _move(direction: Vector2, delta: float) -> void:
 	var throttle = Input.get_axis("Down", "Up")
