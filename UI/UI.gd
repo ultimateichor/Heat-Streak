@@ -17,6 +17,7 @@ var enemiesKilled
 var winCheck = false
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	print("pingus")
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	GameManager.vehicle_unlocked.connect(_show_unlock)
 	winCounter.text = ("Enemies Left: " + str(enemiesNeeded))
