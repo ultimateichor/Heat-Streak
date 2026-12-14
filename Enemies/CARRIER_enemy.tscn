@@ -2,27 +2,98 @@
 
 [ext_resource type="Script" uid="uid://dh602hvggie16" path="res://Enemies/CARRIER_enemy.gd" id="1_awigs"]
 [ext_resource type="Texture2D" uid="uid://b876bbt8a3a1k" path="res://Assets/New Piskel (4).png" id="1_rxjf1"]
+[ext_resource type="Texture2D" uid="uid://csqmakr7fannv" path="res://Assets/QueenEnemy1.png" id="3_0knpl"]
+[ext_resource type="Texture2D" uid="uid://c468ptyeafmmj" path="res://Assets/QueenEnemy2.png" id="4_eh3q0"]
+[ext_resource type="Texture2D" uid="uid://4ds3e8v21urm" path="res://Assets/QueenEnemy3.png" id="5_ik786"]
+[ext_resource type="Texture2D" uid="uid://ba4u6n587r760" path="res://Assets/QueenEnemy4.png" id="6_0onkb"]
+[ext_resource type="Texture2D" uid="uid://ccrlfecobntrh" path="res://Assets/QueenEnemy5.png" id="7_3j6ik"]
+[ext_resource type="Texture2D" uid="uid://ooumgb5lg4xl" path="res://Assets/QueenEnemy6.png" id="8_xo4km"]
+[ext_resource type="Texture2D" uid="uid://byf1lc15g8rwx" path="res://Assets/QueenEnemy7.png" id="9_q1dsf"]
+[ext_resource type="Texture2D" uid="uid://d04p10m6il4rd" path="res://Assets/QueenEnemy8.png" id="10_sdjhq"]
+[ext_resource type="Texture2D" uid="uid://mbup240vtlf8" path="res://Assets/QueenEnemy9.png" id="11_ltvs4"]
+[ext_resource type="Texture2D" uid="uid://b6u4x648w3g75" path="res://Assets/QueenEnemy10.png" id="12_7uj5o"]
+[ext_resource type="Texture2D" uid="uid://c1myxiiv0qwsx" path="res://Assets/QueenEnemy11.png" id="13_pnvea"]
+[ext_resource type="Texture2D" uid="uid://dgkx7lm8tddnd" path="res://Assets/QueenEnemy12.png" id="14_f3ajj"]
+[ext_resource type="Texture2D" uid="uid://bkwruk838j8tr" path="res://Assets/QueenEnemy13.png" id="15_dirba"]
+[ext_resource type="Texture2D" uid="uid://dvqdjsb0k606r" path="res://Assets/QueenEnemy14.png" id="16_p0fmp"]
+[ext_resource type="Texture2D" uid="uid://3u6ryews61f7" path="res://Assets/QueenEnemy15.png" id="17_lvm1u"]
+[ext_resource type="Texture2D" uid="uid://d3fci7ky72ken" path="res://Assets/QueenEnemy16.png" id="18_3qgbl"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_q3lat"]
-size = Vector2(78, 71)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ki0oo"]
+radius = 30.0
+height = 106.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
-size = Vector2(77, 71)
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_2f5x3"]
+radius = 30.0
+height = 106.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": ExtResource("3_0knpl")
+}, {
+"duration": 0.7,
+"texture": ExtResource("4_eh3q0")
+}, {
+"duration": 0.7,
+"texture": ExtResource("5_ik786")
+}, {
+"duration": 0.7,
+"texture": ExtResource("6_0onkb")
+}, {
+"duration": 0.7,
+"texture": ExtResource("7_3j6ik")
+}, {
+"duration": 0.7,
+"texture": ExtResource("8_xo4km")
+}, {
+"duration": 0.7,
+"texture": ExtResource("9_q1dsf")
+}, {
+"duration": 0.7,
+"texture": ExtResource("10_sdjhq")
+}, {
+"duration": 0.7,
+"texture": ExtResource("11_ltvs4")
+}, {
+"duration": 0.7,
+"texture": ExtResource("12_7uj5o")
+}, {
+"duration": 0.7,
+"texture": ExtResource("13_pnvea")
+}, {
+"duration": 0.7,
+"texture": ExtResource("14_f3ajj")
+}, {
+"duration": 0.7,
+"texture": ExtResource("15_dirba")
+}, {
+"duration": 0.7,
+"texture": ExtResource("16_p0fmp")
+}, {
+"duration": 0.7,
+"texture": ExtResource("17_lvm1u")
+}, {
+"duration": 0.7,
+"texture": ExtResource("18_3qgbl")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1825160351 groups=["Enemy"]]
 collision_layer = 4
-collision_mask = 21
+collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_awigs")
 maxEnemyHealth = 40
 type = 2
-SPEED = 175
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104]
-position = Vector2(4, 0)
-shape = SubResource("RectangleShape2D_q3lat")
+SPEED = 150
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669331841]
+visible = false
 position = Vector2(0.99999976, 0)
 rotation = 1.5707964
 scale = Vector2(2.4527125, 3.33404)
@@ -33,19 +104,31 @@ collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=240869863 groups=["Enemy"]]
-position = Vector2(4, 0)
-shape = SubResource("RectangleShape2D_af25e")
+position = Vector2(-1, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_ki0oo")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104]
+position = Vector2(-1, 0)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_2f5x3")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=891839855]
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=284749362]
 
 [node name="Timer" type="Timer" parent="." unique_id=1615821097]
+wait_time = 4.0
 autostart = true
 
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=654723093]
 avoidance_enabled = true
-debug_enabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1257083359]
+rotation = 3.1415927
+sprite_frames = SubResource("SpriteFrames_af25e")
+autoplay = "default"
+frame_progress = 0.59204125
 
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

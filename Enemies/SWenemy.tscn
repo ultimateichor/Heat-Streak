@@ -39,7 +39,7 @@ animations = [{
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1825160351 groups=["Enemy", "Melee"]]
 collision_layer = 4
-collision_mask = 21
+collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_tl7jt")
 

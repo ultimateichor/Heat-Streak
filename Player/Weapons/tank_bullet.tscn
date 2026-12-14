@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://byj20cr526bt0" path="res://Player/Weapons/tank_bullet.gd" id="1_hsoqr"]
 [ext_resource type="Texture2D" uid="uid://d2ooa8mdilak6" path="res://Assets/New Piskel (1).png" id="2_vaw6r"]
+[ext_resource type="Texture2D" uid="uid://bp3m301iiijfy" path="res://Assets/sphere.png" id="3_vaw6r"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af25e"]
 
@@ -33,12 +34,10 @@ monitoring = false
 scale = Vector2(25.73, 25.73)
 shape = SubResource("CircleShape2D_ki0oo")
 
-[node name="Sprite2D" type="Sprite2D" parent="Explosion" unique_id=975960560]
+[node name="Sprite2D" type="Sprite2D" parent="Explosion" unique_id=503527635]
 visible = false
-position = Vector2(-160.99998, -14.000001)
-rotation = 1.5707964
-scale = Vector2(28.89873, 37.921875)
-texture = ExtResource("2_vaw6r")
+scale = Vector2(5, 5)
+texture = ExtResource("3_vaw6r")
 
 [node name="Timer" type="Timer" parent="." unique_id=1151224992]
 wait_time = 0.5
