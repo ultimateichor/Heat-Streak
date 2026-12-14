@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://dw4w5x5dcs006"
+path="res://.godot/imported/Cyber Toy Soldier.mp3-2886e4d473c55b4a27962b0700b0c3b8.mp3str"
+
+[deps]
+
+source_file="res://Assets/Cyber Toy Soldier.mp3"
+dest_files=["res://.godot/imported/Cyber Toy Soldier.mp3-2886e4d473c55b4a27962b0700b0c3b8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

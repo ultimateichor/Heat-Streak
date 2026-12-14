@@ -55,6 +55,7 @@ func _try_fire(just_pressed: bool) -> void:
 	_fire()
 	
 func _fire() -> void:
+	
 	_spawn_bullet(global_rotation)
 	
 func _spawn_bullet(angle: float) -> Node:
