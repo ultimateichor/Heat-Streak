@@ -30,6 +30,7 @@ func _explode() -> void:
 	velocity = Vector2.ZERO
 	set_deferred("monitoring", false) 
 	$Explosion.set_deferred("monitoring", true)  
+	$AudioStreamPlayer2D.play()
 	$Timer.start()  
 
 func _on_area_entered(area: Area2D) -> void:

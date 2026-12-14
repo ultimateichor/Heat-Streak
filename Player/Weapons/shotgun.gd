@@ -10,5 +10,5 @@ func _fire() -> void:
 		var even := lerpf(-spread_degrees / 2, spread_degrees / 2, t)
 		var offset := deg_to_rad(even + randf_range(-3.0, 3.0))
 		var bullet = _spawn_bullet(global_rotation + offset)
-		
+		$AudioStreamPlayer2D.play()
 		bullet.lifetime = range

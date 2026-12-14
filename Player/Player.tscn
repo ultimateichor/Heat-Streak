@@ -13,6 +13,8 @@
 [ext_resource type="Texture2D" uid="uid://bw022ona6aj0j" path="res://Assets/helirobot2.png" id="7_dm7nj"]
 [ext_resource type="Texture2D" uid="uid://bsu6sc8aehqby" path="res://Assets/Tankrobot.png" id="8_0j2ni"]
 [ext_resource type="Texture2D" uid="uid://dr1kmfjjgl1y7" path="res://Assets/Tankrobot2.png" id="8_v0k0e"]
+[ext_resource type="AudioStream" uid="uid://dasaxyh78g5wt" path="res://Sounds/freesound_community-8-bit-explosion-low-resonant-45659.mp3" id="14_dm7nj"]
+[ext_resource type="AudioStream" uid="uid://ditybpy1lsssm" path="res://Sounds/nastynewfie-8-bit-danger-sound-629741.mp3" id="15_3mea3"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_s1rgi"]
 animations = [{
@@ -188,6 +190,17 @@ scale = Vector2(0.1527223, 65.82955)
 texture = ExtResource("6_6ysni")
 
 [node name="Sprites" type="Node2D" parent="." unique_id=1243995183]
+
+[node name="TransformSound" type="AudioStreamPlayer2D" parent="." unique_id=765074502]
+stream = ExtResource("14_dm7nj")
+volume_db = -10.63
+pitch_scale = 3.14
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=889516523]
+stream = ExtResource("15_3mea3")
+volume_db = -5.887
+pitch_scale = 0.74
+parameters/looping = true
 
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

@@ -1,9 +1,12 @@
 [gd_scene format=3 uid="uid://b6vdn1gdinquu"]
 
 [ext_resource type="Script" uid="uid://dc2ghm2g4856a" path="res://UI/Screens/Lose/game_over.gd" id="1_5ruhh"]
+[ext_resource type="PackedScene" uid="uid://vr4g7tobnlin" path="res://Level/L1V1.tscn" id="2_pf68k"]
+[ext_resource type="PackedScene" uid="uid://bjquo172dfukm" path="res://Level/L1V2.tscn" id="3_ehi2o"]
 [ext_resource type="Script" uid="uid://c7y65rmuf5qeu" path="res://UI/fadeIn.gd" id="3_hbypc"]
 [ext_resource type="Texture2D" uid="uid://bga2jl1abiykf" path="res://Assets/losescreen1.png" id="4_08p0c"]
 [ext_resource type="Texture2D" uid="uid://b5xwom2y1r0xs" path="res://Assets/New Piskel.png" id="4_ac4lo"]
+[ext_resource type="PackedScene" uid="uid://bihx44vk0m75f" path="res://Level/L1V3.scn" id="4_vv4p5"]
 [ext_resource type="Texture2D" uid="uid://jufum37nhss1" path="res://Assets/updatedLosescreen.png" id="5_iuuc6"]
 [ext_resource type="Texture2D" uid="uid://bweocnsp7dqyf" path="res://Assets/losescreen2.png" id="5_lksoq"]
 [ext_resource type="Texture2D" uid="uid://bbl35lpt615qo" path="res://Assets/losescreen3.png" id="6_6g0bf"]
@@ -110,6 +113,9 @@ grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(1.5, 1.5)
 script = ExtResource("1_5ruhh")
+nextRoom1 = ExtResource("2_pf68k")
+nextRoom2 = ExtResource("3_ehi2o")
+nextRoom3 = ExtResource("4_vv4p5")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1309485764]
 layout_mode = 0

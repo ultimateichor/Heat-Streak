@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://d3tjitn13f1hs"
+path="res://.godot/imported/Take a Byte of Your War Rations.mp3-88265aa5de18d1629bde066ec9f9c246.mp3str"
+
+[deps]
+
+source_file="res://Sounds/Take a Byte of Your War Rations.mp3"
+dest_files=["res://.godot/imported/Take a Byte of Your War Rations.mp3-88265aa5de18d1629bde066ec9f9c246.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

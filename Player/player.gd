@@ -173,6 +173,8 @@ func _take_damage(amount: int, type: int) -> void:
 	UI._decrease_health(currentHealth)
 	if currentHealth <= 0:
 		_die()
+	if currentHealth <= 25 and !$HurtSound.playing:
+		$HurtSound.play()
 
 func _die():
 	print("death is upon us")
@@ -218,6 +220,7 @@ func _transform() -> void:
 			return
 		_swap_to(GameManager.VEHICLE_SCENES[GameManager.selected_vehicle])
 	elif canTransform:
+		$TransformSound.play()
 		var currentSprites = $MainSprites
 		var currentTransformAni = $Transform
 		currentSprites.visible = false
@@ -271,6 +274,7 @@ func _swap_to(path: String) -> void:
 
 func _play_transform_ani():
 	print("pingus")
+	$TransformSound.play()
 	var currentSprites = $MainSprites
 	var currentTransformAni = $Transform
 	currentTransformAni.play()
@@ -280,6 +284,8 @@ func _play_transform_ani():
 
 func _restore_health(amount: int):
 	if currentHealth < maxHealth:
+		if currentHealth > 25 and $HurtSound.playing:
+			$HurtSound.stop()
 		currentHealth = min(currentHealth + amount, maxHealth)
 		GameManager.currentPlayerHealth = currentHealth
 		UI._decrease_health(GameManager.currentPlayerHealth)

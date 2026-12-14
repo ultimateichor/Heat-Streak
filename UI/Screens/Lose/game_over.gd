@@ -1,8 +1,15 @@
 extends Control
+@export var nextRoom : PackedScene
 
+@onready var timer = $Timer
+
+@export var nextRoom1 : PackedScene
+@export var nextRoom2 : PackedScene
+@export var nextRoom3 : PackedScene
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	_choose_next_room()
 	var node = $TextureRect/Sprite2D2
 	# Repeat until there are no more parents (get_parent() returns null at the top).
 	while node:
@@ -28,4 +35,16 @@ func _on_menu_pressed() -> void:
 
 
 func _on_retry_pressed() -> void:
-	get_tree().change_scene_to_file("res://Level/test_room_1.tscn")
+	var roomPath = nextRoom.get_path()
+	get_tree().change_scene_to_file(roomPath)
+
+func _choose_next_room():
+	var level = randi_range(0,2)
+	print(level)
+	match level:
+		0:
+			nextRoom = nextRoom1
+		1:
+			nextRoom = nextRoom2
+		2:
+			nextRoom = nextRoom3

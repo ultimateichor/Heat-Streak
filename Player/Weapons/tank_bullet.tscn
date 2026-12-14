@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://byj20cr526bt0" path="res://Player/Weapons/tank_bullet.gd" id="1_hsoqr"]
 [ext_resource type="Texture2D" uid="uid://d2ooa8mdilak6" path="res://Assets/New Piskel (1).png" id="2_vaw6r"]
 [ext_resource type="Texture2D" uid="uid://bp3m301iiijfy" path="res://Assets/sphere.png" id="3_vaw6r"]
+[ext_resource type="AudioStream" uid="uid://dasaxyh78g5wt" path="res://Sounds/freesound_community-8-bit-explosion-low-resonant-45659.mp3" id="4_mpgk0"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af25e"]
 
@@ -41,6 +42,10 @@ texture = ExtResource("3_vaw6r")
 
 [node name="Timer" type="Timer" parent="." unique_id=1151224992]
 wait_time = 0.5
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1685446057]
+stream = ExtResource("4_mpgk0")
+volume_db = 1.0
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

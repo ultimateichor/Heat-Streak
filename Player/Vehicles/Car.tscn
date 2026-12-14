@@ -7,6 +7,9 @@
 [ext_resource type="Texture2D" uid="uid://ckalca2vf3ojh" path="res://Assets/carobot-car3.png" id="4_8qsuc"]
 [ext_resource type="Texture2D" uid="uid://e7k6nn3lfc8s" path="res://Assets/carobot-car2.png" id="5_mf5if"]
 [ext_resource type="Texture2D" uid="uid://blwxgt04jg1gm" path="res://Assets/carobot-car.png" id="6_0aavp"]
+[ext_resource type="AudioStream" uid="uid://dj6i7khrq2mni" path="res://Sounds/car2.mp3" id="8_8qsuc"]
+[ext_resource type="AudioStream" uid="uid://dasaxyh78g5wt" path="res://Sounds/freesound_community-8-bit-explosion-low-resonant-45659.mp3" id="9_mf5if"]
+[ext_resource type="AudioStream" uid="uid://ditybpy1lsssm" path="res://Sounds/nastynewfie-8-bit-danger-sound-629741.mp3" id="10_0aavp"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
 size = Vector2(70, 80)
@@ -93,6 +96,23 @@ shape = SubResource("RectangleShape2D_rxocv")
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D2" unique_id=1390916472 groups=["Melee", "Player"]]
 position = Vector2(-49, 0.5)
 shape = SubResource("RectangleShape2D_rxocv")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2091197172]
+stream = ExtResource("8_8qsuc")
+volume_db = 1.08
+autoplay = true
+parameters/looping = true
+
+[node name="TransformSound" type="AudioStreamPlayer2D" parent="." unique_id=1205474964]
+stream = ExtResource("9_mf5if")
+volume_db = -10.63
+pitch_scale = 3.14
+
+[node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=1886718183]
+stream = ExtResource("10_0aavp")
+volume_db = -5.887
+pitch_scale = 0.74
+parameters/looping = true
 
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

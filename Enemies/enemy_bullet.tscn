@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://6h14tbnyddi2" path="res://enemy_bullet.gd" id="1_o7rpm"]
 [ext_resource type="Texture2D" uid="uid://dc2xhprpmio8" path="res://Assets/acidSplash.png" id="2_daspg"]
+[ext_resource type="AudioStream" uid="uid://tcjgj7esqmgb" path="res://Sounds/u_b32baquv5u-8-bit-explosion-11-340459.mp3" id="2_uh1pw"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af25e"]
 
@@ -12,6 +13,13 @@ script = ExtResource("1_o7rpm")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1987746618]
 shape = SubResource("CircleShape2D_af25e")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=2078142866]
+position = Vector2(-6, 0)
+scale = Vector2(1.8750002, 1.8300301)
+stream = ExtResource("2_uh1pw")
+volume_db = -8.0
+autoplay = true
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659599438]
 position = Vector2(-6, 0)
