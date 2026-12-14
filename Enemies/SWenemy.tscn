@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://db7yl11f8ouuw"]
 
-[ext_resource type="Script" uid="uid://no6oxtfcedve" path="res://Enemies/enemy.gd" id="1_we0tf"]
+[ext_resource type="Script" uid="uid://bqxu4vfj5vanj" path="res://Enemies/SWenemy.gd" id="1_tl7jt"]
 [ext_resource type="Texture2D" uid="uid://bm34lmomi66a6" path="res://Assets/New Piskel (3).png" id="2_hslxe"]
-[ext_resource type="PackedScene" uid="uid://br80ygvufd44o" path="res://Player/health_pickup.tscn" id="2_q2qmk"]
-[ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_jwx3b"]
 [ext_resource type="Texture2D" uid="uid://ckjp3jm3dbycp" path="res://Assets/swarmEnemy1.png" id="5_e4uc6"]
 [ext_resource type="Texture2D" uid="uid://dsv0cb5cvauj7" path="res://Assets/swarmEnemy2.png" id="6_tgvia"]
 [ext_resource type="Texture2D" uid="uid://ddm85yipgtfqu" path="res://Assets/swarmEnemy3.png" id="7_nqafw"]
@@ -43,16 +41,7 @@ animations = [{
 collision_layer = 4
 collision_mask = 21
 motion_mode = 1
-script = ExtResource("1_we0tf")
-knockback_recovery = 10000000000000.0
-maxEnemyHealth = 5
-enemyDamage = 15
-SPEED = 200
-health_pickup = ExtResource("2_q2qmk")
-big_health_pickup = ExtResource("3_jwx3b")
-health_drop_chance = 0.322
-big_health_drop_chance = 0.015
-isSwarm = true
+script = ExtResource("1_tl7jt")
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=482163762 groups=["Enemy", "Melee"]]
 collision_layer = 64
@@ -92,7 +81,7 @@ position = Vector2(-1, 1)
 rotation = 3.1415927
 sprite_frames = SubResource("SpriteFrames_af25e")
 autoplay = "default"
-frame_progress = 0.3153881
+frame_progress = 0.20493385
 
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]

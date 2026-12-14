@@ -21,7 +21,6 @@ var is_dead := false
 @export var isBoss = false
 var walkIsPlaying = false
 var attackIsPlaying = false
-@export var isSwarm = false
 
 func _ready() -> void:
 	walkIsPlaying = true
@@ -30,8 +29,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if !isSwarm:
-		_play_ani()
+	_play_ani()
 	player = GameManager.player
 	if not is_instance_valid(player):
 		return
@@ -52,13 +50,13 @@ func _physics_process(delta: float) -> void:
 				break
 				
 func _play_ani():
-	if attackIsPlaying and !damageTime and !isSwarm:
+	if attackIsPlaying and !damageTime:
 		attackIsPlaying = false
 		$AnimatedSprite2D.stop()
 		$AnimatedSprite2D.visible = false
 		$AnimatedSprite2D2.visible = true
 		$AnimatedSprite2D2.play()
-	if walkIsPlaying and damageTime and !isSwarm:
+	if walkIsPlaying and damageTime:
 		$AnimatedSprite2D2.stop()
 		$AnimatedSprite2D2.visible = false
 		$AnimatedSprite2D.visible = true
