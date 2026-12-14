@@ -79,4 +79,8 @@ shape = SubResource("CircleShape2D_ki0oo")
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=284749362]
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=1578364763]
+avoidance_enabled = true
+
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

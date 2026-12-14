@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dfwlbag4ysq8y" path="res://Level/test_room_2.tscn" id="5_w7rcc"]
 [ext_resource type="PackedScene" uid="uid://ccqmqc6madade" path="res://Player/Upgrade.tscn" id="7_i6y8t"]
 [ext_resource type="PackedScene" uid="uid://vq85yuw3t0nl" path="res://Enemies/CARRIER_enemy.tscn" id="9_4bgi4"]
+[ext_resource type="PackedScene" uid="uid://db7yl11f8ouuw" path="res://Enemies/SWenemy.tscn" id="11_lrukb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_i6y8t"]
 size = Vector2(2239, 93)
@@ -128,3 +129,6 @@ position = Vector2(693, -20)
 
 [node name="Enemy15" parent="." unique_id=1235780699 instance=ExtResource("9_4bgi4")]
 position = Vector2(848, 963)
+
+[node name="Enemy16" parent="." unique_id=447395637 instance=ExtResource("11_lrukb")]
+position = Vector2(369, 909)

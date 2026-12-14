@@ -43,5 +43,10 @@ shape = SubResource("RectangleShape2D_af25e")
 [node name="Timer" type="Timer" parent="." unique_id=1615821097]
 autostart = true
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=654723093]
+avoidance_enabled = true
+debug_enabled = true
+
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]

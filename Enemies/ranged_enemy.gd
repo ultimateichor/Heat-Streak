@@ -28,35 +28,25 @@ func _physics_process(delta: float) -> void:
 	player = GameManager.player
 	if !is_instance_valid(player):
 		return
-	
+	update_target_position(player.global_position)
+	var next_path_position: Vector2 = nav_agent.get_next_path_position()
+	nav_agent.velocity = global_position.direction_to(next_path_position)
+	look_at(player.global_position)
 	if knockback.length() > 10.0:
 		velocity = knockback
 		knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery * delta)
 		move_and_slide()
 		return
 		
-	orbit_angle += orbit_speed * orbit_dir * delta
-	var target: Vector2 = player.global_position + Vector2.from_angle(orbit_angle) * my_distance
-
-	var to_target := target - global_position
-	var move_dir := Vector2.ZERO
-	if to_target.length() > 20.0:
-		move_dir = to_target.normalized()
-	move_dir = (move_dir + _get_separation() * separation_strength).limit_length(1.0)
-	velocity = move_dir * SPEED
-	move_and_slide()
-
 	var to_player: Vector2 = player.global_position - global_position
 	var aim_dir := to_player.normalized()
-	rotation = aim_dir.angle()
-
 	shotCooldown -= delta
 	if shotCooldown <= 0.0:
 		attackIsPlaying = true
 		_play_ani()
 		shotCooldown = fireRate
 		_shoot(aim_dir)
-		
+	
 func _get_separation() -> Vector2:
 	var push := Vector2.ZERO
 	for other in get_tree().get_nodes_in_group("RangedEnemy"):
@@ -73,6 +63,7 @@ func _play_ani():
 		attackIsPlaying = false
 		$AnimatedSprite2D.play()
 		
+	
 func _shoot(direction: Vector2) -> void:
 	var bullet = bullet.instantiate()
 	
@@ -81,3 +72,15 @@ func _shoot(direction: Vector2) -> void:
 	bullet.rotation = direction.angle()
 	bullet.velocity = direction * bulletSpeed
 	bullet.damage = enemyDamage
+	
+func update_target_position(target_pos: Vector2):
+	nav_agent.target_position = target_pos
+func _on_navigation_agent_2d_velocity_computed(safe_velocity: Vector2) -> void:
+	if knockback.length() > 10.0:
+		velocity = knockback
+		knockback = knockback.move_toward(Vector2.ZERO, knockback_recovery * get_physics_process_delta_time())
+	elif not damageTime:
+		velocity = Vector2.ZERO
+	else:
+		velocity = velocity.move_toward(safe_velocity * move_speed, 12.0)
+	move_and_slide()

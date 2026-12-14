@@ -88,4 +88,8 @@ theme_override_styles/fill = SubResource("StyleBoxFlat_rgk0e")
 max_value = 3000.0
 show_percentage = false
 
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=645186095]
+avoidance_enabled = true
+
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
+[connection signal="velocity_computed" from="NavigationAgent2D" to="." method="_on_navigation_agent_2d_velocity_computed"]
