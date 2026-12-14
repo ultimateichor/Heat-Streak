@@ -1,10 +1,9 @@
 [gd_scene format=3 uid="uid://c1pg7ios3gybl"]
 
 [ext_resource type="Script" uid="uid://6h14tbnyddi2" path="res://enemy_bullet.gd" id="1_o7rpm"]
+[ext_resource type="Texture2D" uid="uid://dc2xhprpmio8" path="res://Assets/acidSplash.png" id="2_daspg"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af25e"]
-
-[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_mfog4"]
 
 [node name="EnemyBullet" type="Area2D" unique_id=1326991832]
 collision_layer = 0
@@ -15,10 +14,9 @@ script = ExtResource("1_o7rpm")
 shape = SubResource("CircleShape2D_af25e")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659599438]
-position = Vector2(-2.3841858e-07, 1.1920929e-07)
-rotation = 3.1415927
-scale = Vector2(0.27749753, 0.27084202)
-texture = SubResource("DrawableTexture2D_mfog4")
+position = Vector2(-6, 0)
+scale = Vector2(1.8750002, 1.8300301)
+texture = ExtResource("2_daspg")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

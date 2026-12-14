@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://cm4qgtinabgin"]
 
 [ext_resource type="Script" uid="uid://52k8p1gs2vgp" path="res://Enemies/Boss_bullet.gd" id="1_gygdj"]
+[ext_resource type="Texture2D" uid="uid://bp3m301iiijfy" path="res://Assets/sphere.png" id="2_l55xp"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af25e"]
-
-[sub_resource type="DrawableTexture2D" id="DrawableTexture2D_mfog4"]
+radius = 12.857142
 
 [node name="EnemyBullet" type="Area2D" unique_id=1326991832 groups=["Destroy"]]
 collision_layer = 0
@@ -19,7 +19,7 @@ shape = SubResource("CircleShape2D_af25e")
 position = Vector2(-2.3841858e-07, 1.1920929e-07)
 rotation = 3.1415927
 scale = Vector2(0.35, 0.35)
-texture = SubResource("DrawableTexture2D_mfog4")
+texture = ExtResource("2_l55xp")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="area_exited" from="." to="." method="_on_area_exited"]

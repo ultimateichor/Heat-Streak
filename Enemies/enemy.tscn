@@ -4,12 +4,88 @@
 [ext_resource type="PackedScene" uid="uid://br80ygvufd44o" path="res://Player/health_pickup.tscn" id="2_572h1"]
 [ext_resource type="Texture2D" uid="uid://bm34lmomi66a6" path="res://Assets/New Piskel (3).png" id="2_bxkaj"]
 [ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_rt1x0"]
+[ext_resource type="Texture2D" uid="uid://vs2rusygaylk" path="res://Assets/kaiju fucking1.png" id="4_74xqn"]
+[ext_resource type="Texture2D" uid="uid://sh0anvbcp00h" path="res://Assets/kaiju fucking2.png" id="5_8nyvi"]
+[ext_resource type="Texture2D" uid="uid://5p3ivohtsfxi" path="res://Assets/kaiju fucking3.png" id="6_0cfj2"]
+[ext_resource type="Texture2D" uid="uid://3cp73hblll5f" path="res://Assets/kaiju fucking4.png" id="7_jild3"]
+[ext_resource type="Texture2D" uid="uid://cq8rcw8r4b102" path="res://Assets/kaiju fucking5.png" id="8_ux7eo"]
+[ext_resource type="Texture2D" uid="uid://cc6p1cy8p1e4l" path="res://Assets/kaiju fucking6.png" id="9_gubra"]
+[ext_resource type="Texture2D" uid="uid://dmogcp76e238" path="res://Assets/kaiju fucking7.png" id="10_uo8du"]
+[ext_resource type="Texture2D" uid="uid://dcwh37mtvj73g" path="res://Assets/kaiju fucking8.png" id="11_yv4rg"]
+[ext_resource type="Texture2D" uid="uid://cevftjxrkbfd" path="res://Assets/kaiju fucking9.png" id="12_wy1h0"]
+[ext_resource type="Texture2D" uid="uid://dt3ndtqe1hg0x" path="res://Assets/kaiju fucking10.png" id="13_dspr8"]
+[ext_resource type="Texture2D" uid="uid://hn2ufng0mj4h" path="res://Assets/kaiju fucking11.png" id="14_wr0x4"]
+[ext_resource type="Texture2D" uid="uid://cyrfir6pr2hr2" path="res://Assets/kaiju fuck1.png" id="15_tjkqp"]
+[ext_resource type="Texture2D" uid="uid://by7m010ehix7t" path="res://Assets/kaiju fuck2.png" id="16_l4525"]
+[ext_resource type="Texture2D" uid="uid://cf5t1pdij6lol" path="res://Assets/kaiju fuck3.png" id="17_e0ydf"]
+[ext_resource type="Texture2D" uid="uid://bgvbqpoo0qydu" path="res://Assets/kaiju fuck4.png" id="18_2ywn8"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3lat"]
-size = Vector2(54, 58)
+size = Vector2(69, 46)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
+animations = [{
+"frames": [{
+"duration": 0.9,
+"texture": ExtResource("15_tjkqp")
+}, {
+"duration": 0.9,
+"texture": ExtResource("16_l4525")
+}, {
+"duration": 0.9,
+"texture": ExtResource("17_e0ydf")
+}, {
+"duration": 0.9,
+"texture": ExtResource("18_2ywn8")
+}],
+"loop": 1,
+"name": &"Walk",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_tuo41"]
+animations = [{
+"frames": [{
+"duration": 0.6,
+"texture": ExtResource("4_74xqn")
+}, {
+"duration": 0.6,
+"texture": ExtResource("5_8nyvi")
+}, {
+"duration": 0.6,
+"texture": ExtResource("6_0cfj2")
+}, {
+"duration": 0.6,
+"texture": ExtResource("7_jild3")
+}, {
+"duration": 0.6,
+"texture": ExtResource("8_ux7eo")
+}, {
+"duration": 0.6,
+"texture": ExtResource("9_gubra")
+}, {
+"duration": 0.6,
+"texture": ExtResource("10_uo8du")
+}, {
+"duration": 0.6,
+"texture": ExtResource("11_yv4rg")
+}, {
+"duration": 0.6,
+"texture": ExtResource("12_wy1h0")
+}, {
+"duration": 0.6,
+"texture": ExtResource("13_dspr8")
+}, {
+"duration": 0.6,
+"texture": ExtResource("14_wr0x4")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
-size = Vector2(14, 58)
+size = Vector2(21, 46)
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1825160351 groups=["Enemy", "Melee"]]
 collision_layer = 4
@@ -31,7 +107,19 @@ shape = SubResource("RectangleShape2D_q3lat")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104 groups=["Enemy"]]
 shape = SubResource("RectangleShape2D_q3lat")
 
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1265127034]
+position = Vector2(0, -1)
+rotation = -3.1415925
+sprite_frames = SubResource("SpriteFrames_af25e")
+animation = &"Walk"
+
+[node name="AnimatedSprite2D2" type="AnimatedSprite2D" parent="." unique_id=1319899082]
+visible = false
+rotation = 3.1415927
+sprite_frames = SubResource("SpriteFrames_tuo41")
+
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669331841]
+visible = false
 position = Vector2(0, -1.0728836e-06)
 rotation = 1.5707964
 scale = Vector2(2, 2)
@@ -42,7 +130,7 @@ collision_layer = 0
 collision_mask = 32
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=240869863 groups=["Enemy", "Melee"]]
-position = Vector2(34, 0)
+position = Vector2(45, 0)
 shape = SubResource("RectangleShape2D_af25e")
 
 [node name="DamageTimer" type="Timer" parent="." unique_id=891839855]

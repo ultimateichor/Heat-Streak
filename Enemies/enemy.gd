@@ -19,14 +19,19 @@ var UI: Control
 var is_dead := false
 @onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 @export var isBoss = false
-
+var walkIsPlaying = false
+var attackIsPlaying = false
+@export var isSwarm = false
 
 func _ready() -> void:
+	walkIsPlaying = true
 	UI = get_tree().get_first_node_in_group("UI")
 	enemyHealth = maxEnemyHealth
 
 
 func _physics_process(delta: float) -> void:
+	if !isSwarm:
+		_play_ani()
 	player = GameManager.player
 	if not is_instance_valid(player):
 		return
@@ -41,8 +46,23 @@ func _physics_process(delta: float) -> void:
 			if area.is_in_group("Player"):
 				area.get_parent()._take_damage(enemyDamage, type)
 				damageTime = false
+				attackIsPlaying = true
+				walkIsPlaying = false
 				$DamageTimer.start()
 				break
+				
+func _play_ani():
+	if attackIsPlaying and !damageTime and !isSwarm:
+		attackIsPlaying = false
+		$AnimatedSprite2D.stop()
+		$AnimatedSprite2D.visible = false
+		$AnimatedSprite2D2.visible = true
+		$AnimatedSprite2D2.play()
+	if walkIsPlaying and damageTime and !isSwarm:
+		$AnimatedSprite2D2.stop()
+		$AnimatedSprite2D2.visible = false
+		$AnimatedSprite2D.visible = true
+		$AnimatedSprite2D.play()
 
 
 func _enemy_take_damage(damage: int) -> void:
@@ -65,6 +85,8 @@ func _enemy_die() -> void:
 
 #Stops movement and ability to damage until timeout
 func _on_damage_timer_timeout() -> void:
+	attackIsPlaying = false
+	walkIsPlaying = true
 	damageTime = true
 
 

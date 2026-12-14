@@ -52,6 +52,8 @@ func _physics_process(delta: float) -> void:
 
 	shotCooldown -= delta
 	if shotCooldown <= 0.0:
+		attackIsPlaying = true
+		_play_ani()
 		shotCooldown = fireRate
 		_shoot(aim_dir)
 		
@@ -65,6 +67,11 @@ func _get_separation() -> Vector2:
 		if dist > 0.0 and dist < separation_radius:
 			push += offset.normalized() * (1.0 - dist / separation_radius)
 	return push
+	
+func _play_ani():
+	if attackIsPlaying and shotCooldown:
+		attackIsPlaying = false
+		$AnimatedSprite2D.play()
 		
 func _shoot(direction: Vector2) -> void:
 	var bullet = bullet.instantiate()

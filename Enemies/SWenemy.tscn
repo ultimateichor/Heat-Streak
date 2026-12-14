@@ -4,12 +4,40 @@
 [ext_resource type="Texture2D" uid="uid://bm34lmomi66a6" path="res://Assets/New Piskel (3).png" id="2_hslxe"]
 [ext_resource type="PackedScene" uid="uid://br80ygvufd44o" path="res://Player/health_pickup.tscn" id="2_q2qmk"]
 [ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_jwx3b"]
+[ext_resource type="Texture2D" uid="uid://ckjp3jm3dbycp" path="res://Assets/swarmEnemy1.png" id="5_e4uc6"]
+[ext_resource type="Texture2D" uid="uid://dsv0cb5cvauj7" path="res://Assets/swarmEnemy2.png" id="6_tgvia"]
+[ext_resource type="Texture2D" uid="uid://ddm85yipgtfqu" path="res://Assets/swarmEnemy3.png" id="7_nqafw"]
+[ext_resource type="Texture2D" uid="uid://q6usu1wueipd" path="res://Assets/swarmEnemy4.png" id="8_gce5g"]
+[ext_resource type="Texture2D" uid="uid://bfx0rvk3n7mqv" path="res://Assets/swarmEnemy5.png" id="9_6uhms"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_q3lat"]
-size = Vector2(33, 37)
+size = Vector2(41, 36)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
 size = Vector2(8, 38)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_e4uc6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_tgvia")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_nqafw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_gce5g")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_6uhms")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1825160351 groups=["Enemy", "Melee"]]
 collision_layer = 4
@@ -24,18 +52,22 @@ health_pickup = ExtResource("2_q2qmk")
 big_health_pickup = ExtResource("3_jwx3b")
 health_drop_chance = 0.322
 big_health_drop_chance = 0.015
+isSwarm = true
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=482163762 groups=["Enemy", "Melee"]]
 collision_layer = 64
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D2" unique_id=925555767 groups=["Enemy"]]
+position = Vector2(-4, 0)
 shape = SubResource("RectangleShape2D_q3lat")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104 groups=["Enemy"]]
+position = Vector2(-4.5, 0)
 shape = SubResource("RectangleShape2D_q3lat")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669331841]
+visible = false
 position = Vector2(-2.0000038, -1)
 rotation = 1.5707964
 scale = Vector2(1.4931622, 1.2930454)
@@ -54,6 +86,13 @@ shape = SubResource("RectangleShape2D_af25e")
 [node name="NavigationAgent2D" type="NavigationAgent2D" parent="." unique_id=2133490460]
 avoidance_enabled = true
 debug_enabled = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1706554175]
+position = Vector2(-1, 1)
+rotation = 3.1415927
+sprite_frames = SubResource("SpriteFrames_af25e")
+autoplay = "default"
+frame_progress = 0.3153881
 
 [connection signal="area_exited" from="Area2D" to="." method="_on_area_2d_area_exited"]
 [connection signal="timeout" from="DamageTimer" to="." method="_on_damage_timer_timeout"]
