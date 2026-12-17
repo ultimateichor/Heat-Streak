@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://dy00f3mo1qqfn" path="res://Assets/winScreen8.png" id="9_u5tp4"]
 [ext_resource type="Texture2D" uid="uid://c73qey3g0gwmv" path="res://Assets/winScreen9.png" id="10_1ttdf"]
 [ext_resource type="Texture2D" uid="uid://d0kgr5lgratqk" path="res://Assets/winScreen10.png" id="11_65pbg"]
+[ext_resource type="AudioStream" uid="uid://d1ih3ghyco7oe" path="res://Assets/Take a Byte of Your War Rations.mp3" id="14_aq4dp"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
 animations = [{
@@ -122,6 +123,15 @@ custom_minimum_size = Vector2(0, 70)
 layout_mode = 2
 theme_override_colors/font_focus_color = Color(0.9490196, 0, 0, 1)
 text = "Quit"
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1466701330]
+stream = ExtResource("14_aq4dp")
+volume_db = 1.0
+pitch_scale = 1.45
+autoplay = true
+bus = &"Music"
+area_mask = 1
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="VBoxContainer/Menu" to="." method="_on_menu_pressed"]

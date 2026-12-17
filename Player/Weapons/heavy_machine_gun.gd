@@ -19,12 +19,14 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	if trigger_held and $Timer2.time_left == 0:
 		spin = minf(spin + delta / spin_up_time, 1.0)
+		$AudioStreamPlayer2D.pitch_scale = maxf(1 , maxf(spin - delta / spin_down_time, 0.0))
 		if fire_rate < 0.1:
 			$Timer.start()
 		else:
 			$Timer.stop()
 	else:
 		spin = maxf(spin - delta / spin_down_time, 0.0)
+		$AudioStreamPlayer2D.pitch_scale = maxf(1 , minf(spin + delta / spin_up_time, 1.0))
 	trigger_held = false
 
 

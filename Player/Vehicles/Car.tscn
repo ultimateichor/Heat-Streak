@@ -101,17 +101,20 @@ shape = SubResource("RectangleShape2D_rxocv")
 stream = ExtResource("8_8qsuc")
 volume_db = 1.08
 autoplay = true
+bus = &"SFX"
 parameters/looping = true
 
 [node name="TransformSound" type="AudioStreamPlayer2D" parent="." unique_id=1205474964]
 stream = ExtResource("9_mf5if")
 volume_db = -10.63
 pitch_scale = 3.14
+bus = &"SFX"
 
 [node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=1886718183]
 stream = ExtResource("10_0aavp")
-volume_db = -5.887
+volume_db = -8.0
 pitch_scale = 0.74
+bus = &"SFX"
 parameters/looping = true
 
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]

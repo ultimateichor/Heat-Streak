@@ -116,17 +116,20 @@ stream = ExtResource("10_84rbf")
 volume_db = -7.849
 pitch_scale = 1.53
 autoplay = true
+bus = &"SFX"
 parameters/looping = true
 
 [node name="TransformSound" type="AudioStreamPlayer2D" parent="." unique_id=1858457054]
 stream = ExtResource("11_fq6h7")
 volume_db = -10.63
 pitch_scale = 3.14
+bus = &"SFX"
 
 [node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=1093935591]
 stream = ExtResource("12_n3weq")
-volume_db = -5.887
+volume_db = -8.0
 pitch_scale = 0.74
+bus = &"SFX"
 parameters/looping = true
 
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]

@@ -8,6 +8,7 @@ extends Control
 
 
 @onready var slots: Array = $Center.get_children()
+@export var slowAudio = 0.5
 
 var is_open := false
 var hovered := -1
@@ -63,6 +64,7 @@ func _open() -> void:
 		get_tree().paused = true
 	else:
 		Engine.time_scale = slow_time_scale
+		AudioServer.playback_speed_scale = slowAudio
 
 	visible = true
 	modulate.a = 0.0
@@ -77,6 +79,7 @@ func _close() -> void:
 	visible = false
 	
 	Engine.time_scale = 1.0
+	AudioServer.playback_speed_scale = 1.0
 	if stop_time:
 		get_tree().paused = false
 		

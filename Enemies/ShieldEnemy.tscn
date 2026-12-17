@@ -48,8 +48,8 @@ type = 2
 SPEED = 175
 health_pickup = ExtResource("3_3kk2b")
 big_health_pickup = ExtResource("4_fhgis")
-health_drop_chance = 0.313
-big_health_drop_chance = 0.128
+health_drop_chance = 0.505
+big_health_drop_chance = 0.3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1870279104]
 shape = SubResource("RectangleShape2D_q3lat")

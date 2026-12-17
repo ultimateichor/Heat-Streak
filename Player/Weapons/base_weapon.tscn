@@ -12,4 +12,5 @@ bullet_scene = ExtResource("2_o4jqw")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=666455464]
 stream = ExtResource("3_xd8jt")
-volume_db = -5.0
+volume_db = -6.0
+bus = &"SFX"

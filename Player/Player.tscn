@@ -84,6 +84,7 @@ position = Vector2(22, 29)
 range = 0.5
 fire_rate = 0.3
 damage = 25
+sfxVolume = -10.0
 
 [node name="Secondary" parent="Loadouts/CarLoadout" unique_id=1385816102 instance=ExtResource("5_8g4oa")]
 position = Vector2(22, -29)
@@ -100,6 +101,8 @@ frame_progress = 0.5639688
 position = Vector2(22, 29)
 range = 0.7
 damage = 5
+sfxPitch = 3
+sfxVolume = -12.0
 
 [node name="Secondary" parent="Loadouts/HeliLoadout" unique_id=789182644 instance=ExtResource("3_tok1r")]
 position = Vector2(22, -29)
@@ -125,6 +128,7 @@ spin_up_time = 10.0
 spin_down_time = 12.0
 range = 0.6
 damage = 30
+sfxVolume = -8.0
 
 [node name="Secondary" parent="Loadouts/TankLoadout" unique_id=94762692 instance=ExtResource("3_tok1r")]
 position = Vector2(22, -29)
@@ -195,11 +199,13 @@ texture = ExtResource("6_6ysni")
 stream = ExtResource("14_dm7nj")
 volume_db = -10.63
 pitch_scale = 3.14
+bus = &"SFX"
 
 [node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=889516523]
 stream = ExtResource("15_3mea3")
-volume_db = -5.887
+volume_db = -8.0
 pitch_scale = 0.74
+bus = &"SFX"
 parameters/looping = true
 
 [connection signal="timeout" from="RotationTimer" to="." method="_on_rotation_timer_timeout"]

@@ -173,7 +173,7 @@ func _take_damage(amount: int, type: int) -> void:
 	UI._decrease_health(currentHealth)
 	if currentHealth <= 0:
 		_die()
-	if currentHealth <= 25 and !$HurtSound.playing:
+	if currentHealth <= 25:
 		$HurtSound.play()
 
 func _die():

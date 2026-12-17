@@ -2,7 +2,9 @@
 
 [ext_resource type="Script" uid="uid://dh602hvggie16" path="res://Enemies/CARRIER_enemy.gd" id="1_awigs"]
 [ext_resource type="Texture2D" uid="uid://b876bbt8a3a1k" path="res://Assets/New Piskel (4).png" id="1_rxjf1"]
+[ext_resource type="PackedScene" uid="uid://br80ygvufd44o" path="res://Player/health_pickup.tscn" id="2_ik786"]
 [ext_resource type="Texture2D" uid="uid://csqmakr7fannv" path="res://Assets/QueenEnemy1.png" id="3_0knpl"]
+[ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_0onkb"]
 [ext_resource type="Texture2D" uid="uid://c468ptyeafmmj" path="res://Assets/QueenEnemy2.png" id="4_eh3q0"]
 [ext_resource type="Texture2D" uid="uid://4ds3e8v21urm" path="res://Assets/QueenEnemy3.png" id="5_ik786"]
 [ext_resource type="Texture2D" uid="uid://ba4u6n587r760" path="res://Assets/QueenEnemy4.png" id="6_0onkb"]
@@ -91,6 +93,10 @@ script = ExtResource("1_awigs")
 maxEnemyHealth = 40
 type = 2
 SPEED = 150
+health_pickup = ExtResource("2_ik786")
+big_health_pickup = ExtResource("3_0onkb")
+health_drop_chance = 0.311
+big_health_drop_chance = 0.151
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1669331841]
 visible = false

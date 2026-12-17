@@ -96,6 +96,8 @@ enemyDamage = 15
 SPEED = 200
 health_pickup = ExtResource("2_572h1")
 big_health_pickup = ExtResource("3_rt1x0")
+health_drop_chance = 0.139
+big_health_drop_chance = 0.02
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=482163762 groups=["Enemy"]]
 collision_layer = 64
