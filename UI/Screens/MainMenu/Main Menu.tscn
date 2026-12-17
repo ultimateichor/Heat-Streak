@@ -233,7 +233,7 @@ theme = ExtResource("4_flpcr")
 theme_override_styles/slider = SubResource("StyleBoxFlat_7wodu")
 theme_override_styles/grabber_area = SubResource("StyleBoxFlat_7of4y")
 theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_lrjb5")
-bus_name = "SFX"
+bus_name = "Music"
 
 [node name="Button" type="Button" parent="VBoxContainer" unique_id=102894948]
 layout_mode = 2
@@ -253,8 +253,9 @@ metadata/_edit_use_anchors_ = true
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=835424237]
 stream = ExtResource("20_ye8q5")
-volume_db = -20.0
+volume_db = 1.0
 autoplay = true
+bus = &"Music"
 area_mask = 1
 parameters/looping = true
 

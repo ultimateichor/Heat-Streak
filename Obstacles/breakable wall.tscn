@@ -4,10 +4,10 @@
 [ext_resource type="Texture2D" uid="uid://c7worakj7fu1h" path="res://Obstacles/breakable goes here.png" id="2_q2pq1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_af25e"]
-size = Vector2(60.010345, 60)
+size = Vector2(74.70253, 73.793106)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_tuo41"]
-size = Vector2(59.803413, 60.000008)
+size = Vector2(74.70253, 73.793106)
 
 [node name="Node2D" type="Node2D" unique_id=1044835346 groups=["Destroyable"]]
 scale = Vector2(9.665, 1.45)
@@ -18,7 +18,7 @@ collision_layer = 81
 collision_mask = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1234456457 groups=["Destroyable"]]
-position = Vector2(0, -5.172411)
+position = Vector2(2.4831867, -3.1034484)
 scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_af25e")
 
@@ -27,7 +27,7 @@ collision_layer = 81
 collision_mask = 64
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=788420808 groups=["Destroyable"]]
-position = Vector2(0, -5.172413)
+position = Vector2(2.483187, -2.413792)
 scale = Vector2(1, 0.9999999)
 shape = SubResource("RectangleShape2D_tuo41")
 

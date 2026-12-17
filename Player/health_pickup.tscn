@@ -2,10 +2,12 @@
 
 [ext_resource type="Script" uid="uid://gsminaugy8mv" path="res://Player/health_pickup.gd" id="1_dfbif"]
 [ext_resource type="Texture2D" uid="uid://dunumhblscpd6" path="res://Player/collectible.png" id="2_dfbif"]
+[ext_resource type="AudioStream" uid="uid://cpt2idegbdwem" path="res://Sounds/ClickedUI.mp3" id="3_vaqns"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_af25e"]
 
 [node name="Health Pickup" type="Node2D" unique_id=1461856341]
+z_index = -1
 script = ExtResource("1_dfbif")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=71498219]
@@ -19,5 +21,11 @@ shape = SubResource("CircleShape2D_af25e")
 position = Vector2(7.6293945e-06, 3.0000076)
 scale = Vector2(0.31958076, 0.31958053)
 texture = ExtResource("2_dfbif")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1700193195]
+stream = ExtResource("3_vaqns")
+volume_db = 18.642
+pitch_scale = 2.85
+bus = &"SFX"
 
 [connection signal="area_entered" from="Area2D" to="." method="_on_area_2d_area_entered"]

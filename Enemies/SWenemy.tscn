@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://db7yl11f8ouuw"]
 
 [ext_resource type="Script" uid="uid://bqxu4vfj5vanj" path="res://Enemies/SWenemy.gd" id="1_tl7jt"]
+[ext_resource type="PackedScene" uid="uid://br80ygvufd44o" path="res://Player/health_pickup.tscn" id="2_e4uc6"]
 [ext_resource type="Texture2D" uid="uid://bm34lmomi66a6" path="res://Assets/New Piskel (3).png" id="2_hslxe"]
+[ext_resource type="PackedScene" uid="uid://cgbd0eytsmld1" path="res://Player/big_health_pickup.tscn" id="3_tgvia"]
 [ext_resource type="Texture2D" uid="uid://ckjp3jm3dbycp" path="res://Assets/swarmEnemy1.png" id="5_e4uc6"]
 [ext_resource type="Texture2D" uid="uid://dsv0cb5cvauj7" path="res://Assets/swarmEnemy2.png" id="6_tgvia"]
 [ext_resource type="Texture2D" uid="uid://ddm85yipgtfqu" path="res://Assets/swarmEnemy3.png" id="7_nqafw"]
@@ -42,6 +44,15 @@ collision_layer = 4
 collision_mask = 17
 motion_mode = 1
 script = ExtResource("1_tl7jt")
+knockback_recovery = 10000.0
+maxEnemyHealth = 5
+enemyDamage = 5
+SPEED = 300
+move_speed = 300.0
+health_pickup = ExtResource("2_e4uc6")
+big_health_pickup = ExtResource("3_tgvia")
+health_drop_chance = 0.069
+big_health_drop_chance = 0.03
 
 [node name="Area2D2" type="Area2D" parent="." unique_id=482163762 groups=["Enemy", "Melee"]]
 collision_layer = 64

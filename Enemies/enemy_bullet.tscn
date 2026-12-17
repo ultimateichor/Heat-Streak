@@ -18,8 +18,9 @@ shape = SubResource("CircleShape2D_af25e")
 position = Vector2(-6, 0)
 scale = Vector2(1.8750002, 1.8300301)
 stream = ExtResource("2_uh1pw")
-volume_db = -8.0
+volume_db = -13.0
 autoplay = true
+bus = &"SFX"
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=659599438]
 position = Vector2(-6, 0)

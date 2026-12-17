@@ -17,6 +17,8 @@ var base_bullet_size
 
 var cooldown := 0.0
 var weapon_id: String
+@export var sfxPitch = 1
+@export var sfxVolume = 1.0
 
 
 @onready var muzzle: Marker2D = $Muzzle
@@ -55,6 +57,8 @@ func _try_fire(just_pressed: bool) -> void:
 	_fire()
 	
 func _fire() -> void:
+	$AudioStreamPlayer2D.pitch_scale = sfxPitch
+	$AudioStreamPlayer2D.volume_db = sfxVolume
 	$AudioStreamPlayer2D.play()
 	_spawn_bullet(global_rotation)
 	

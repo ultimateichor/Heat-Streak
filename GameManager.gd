@@ -40,16 +40,22 @@ func _process(_delta: float) -> void:
 
 func _start_game():
 	gameStarted = true
+	Engine.time_scale = 1.0
+	AudioServer.playback_speed_scale = 1.0
 
 func _end_game():
 	weapon_ready_at.clear()
 	gameStarted = false
 	readyToStart = false
 	currentGameSpeed = 0
+	Engine.time_scale = 1.0
+	AudioServer.playback_speed_scale = 1.0
 	
 func _reset():
 	selected_vehicle = 0
 	currentPlayerHealth = maxPlayerHealth
+	Engine.time_scale = 1.0
+	AudioServer.playback_speed_scale = 1.0
 	
 func _unlock_vehicle(index: int) -> void:
 	if index in unlocked_vehicles:

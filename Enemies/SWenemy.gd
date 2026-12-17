@@ -1,19 +1,6 @@
 class_name SWenemy
-extends CharacterBody2D
+extends Enemy
 
-@export var knockback_recovery := 10000.0
-@export var maxEnemyHealth = 5
-var enemyHealth
-@export var enemyDamage = 5
-@export var type = 1
-@export var SPEED = 300
-@export var move_speed: float = 300.0
-var damageTime = true
-var knockback := Vector2.ZERO
-var player: CharacterBody2D
-var UI: Control
-var is_dead := false
-@onready var nav_agent: NavigationAgent2D = $NavigationAgent2D
 
 
 func _ready() -> void:

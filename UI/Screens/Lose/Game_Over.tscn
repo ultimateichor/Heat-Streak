@@ -27,6 +27,7 @@
 [ext_resource type="Texture2D" uid="uid://bjj8o24m72pte" path="res://Assets/losescreentext6.png" id="21_ja584"]
 [ext_resource type="Texture2D" uid="uid://dbf6v306yh4ri" path="res://Assets/losescreentext7.png" id="22_sqng7"]
 [ext_resource type="Texture2D" uid="uid://tsxualqk1t3x" path="res://Assets/losescreentext8.png" id="23_7bceo"]
+[ext_resource type="AudioStream" uid="uid://d1ih3ghyco7oe" path="res://Assets/Take a Byte of Your War Rations.mp3" id="28_ehi2o"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_af25e"]
 animations = [{
@@ -182,6 +183,15 @@ color = Color(0, 0, 0, 1)
 script = ExtResource("3_hbypc")
 
 [node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=1631705065]
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=385079190]
+stream = ExtResource("28_ehi2o")
+volume_db = 1.981
+pitch_scale = 0.66
+autoplay = true
+bus = &"Music"
+area_mask = 1
+parameters/looping = true
 
 [connection signal="pressed" from="VBoxContainer/Retry" to="." method="_on_retry_pressed"]
 [connection signal="pressed" from="VBoxContainer/Menu" to="." method="_on_menu_pressed"]

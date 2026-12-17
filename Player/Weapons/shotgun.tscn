@@ -18,3 +18,4 @@ automatic = false
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=836841971]
 stream = ExtResource("3_1ble7")
 volume_db = -2.0
+bus = &"SFX"
